@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 </noscript>
 <link rel="stylesheet" href="styles.css?v=20261026a">
-</head>
+<link rel="stylesheet" href="/coverflow.css"><link rel="stylesheet" href="/portfolio-gallery.css"><script src="/portfolio.js?v=23" defer></script></head>
 <body>
 
 <canvas id="grain"></canvas>
@@ -31,7 +31,7 @@
       <a href="#onas">O nas</a>
       <a href="#uslugi">Usługi</a>
       <a href="#jak-to-dziala">Jak to działa</a>
-      <a href="#wspolpraca">Współpraca</a>
+      <a href="#wspolpraca">Współpraca</a><a href="#realizacje">Projekty</a>
       <a href="#konsultacja">Konsultacja</a>
     </nav>
     <a href="#konsultacja" class="btn btn-primary btn-nav">Umów konsultację</a>
@@ -43,7 +43,7 @@
     <a href="#onas">O nas</a>
     <a href="#uslugi">Usługi</a>
     <a href="#jak-to-dziala">Jak to działa</a>
-    <a href="#wspolpraca">Współpraca</a>
+    <a href="#wspolpraca">Współpraca</a><a href="#realizacje">Projekty</a>
     <a href="#konsultacja">Konsultacja</a>
     <a href="#konsultacja" class="btn btn-primary">Umów konsultację</a>
   </nav>
@@ -287,7 +287,15 @@
   </section>
 
   <!-- KONSULTACJA / BOOKING -->
-  <section class="booking" id="konsultacja">
+  <section class="landing-coverflow" id="realizacje" aria-label="Wybrane projekty"><div class="section-inner">
+<section class="coverflow" aria-label="Projekty w galerii"><div class="coverflow-header"><p>WYBRANE PROJEKTY <span> / PRZEWIŃ, ABY ODKRYĆ</span></p><div class="coverflow-controls" id="coverflowControls"><button type="button" id="coverPrev" aria-label="Poprzedni projekt">←</button><span id="coverPosition" aria-live="polite"></span><button type="button" id="coverNext" aria-label="Następny projekt">→</button></div></div><div class="project-grid" aria-label="Lista projektów" id="projectGrid" tabindex="0">
+<a class="project-card" href="/projekt.html?slug=jan-borsa"><div class="cover-surface"><div class="project-art jan-borsa"><span class="project-browser" aria-hidden="true"><span class="project-browser-bar">Jan Borsa</span><img src="/assets/project-jan-borsa-desktop.jpg" alt="" width="1280" height="900" loading="lazy" decoding="async"></span><span class="project-phone" aria-hidden="true"><span class="phone-buttons"></span><img src="/assets/project-jan-borsa-mobile.jpg" alt="" width="390" height="780" loading="lazy" decoding="async"></span></div><div class="project-meta"><div><h2>Jan Borsa</h2><p>Strona doradcy ubezpieczeniowego z ofertą dla firm i rodzin, materiałami wideo oraz prostą ścieżką do kontaktu.</p></div><span class="open-arrow" aria-hidden="true">↗</span></div></div></a>
+<a class="project-card" href="/projekt.html?slug=fitbond"><div class="cover-surface"><div class="project-art fitbond"><span class="project-browser" aria-hidden="true"><span class="project-browser-bar">FITBOND</span><img src="/assets/project-fitbond-desktop.jpg" alt="" width="1280" height="900" loading="lazy" decoding="async"></span><span class="project-phone" aria-hidden="true"><span class="phone-buttons"></span><img src="/assets/project-fitbond-mobile.jpg" alt="" width="390" height="780" loading="lazy" decoding="async"></span></div><div class="project-meta"><div><h2>FITBOND</h2><p>Strona produktu, który łączy trenerów i klientów wokół planów, treningów zapisywanych na bieżąco i wspólnej historii postępów.</p></div><span class="open-arrow" aria-hidden="true">↗</span></div></div></a>
+</div><p class="coverflow-hint">Przeciągnij lub przewiń, by zmienić projekt <span aria-hidden="true">↔</span> · Kliknij, by otworzyć</p></section><p id="emptyProjects" hidden>Nie znaleziono projektu. Spróbuj innej nazwy.</p>
+
+</div></section>
+
+<section class="booking" id="konsultacja">
     <div class="cta-glow" aria-hidden="true"></div>
     <div class="section-inner booking-inner">
       <div class="booking-copy reveal">
@@ -318,7 +326,7 @@
         <a href="#onas">O nas</a>
         <a href="#uslugi">Usługi</a>
         <a href="#jak-to-dziala">Jak to działa</a>
-        <a href="#wspolpraca">Współpraca</a>
+        <a href="#wspolpraca">Współpraca</a><a href="#realizacje">Projekty</a>
         <a href="#konsultacja">Konsultacja</a>
       </div>
       <div class="footer-col">

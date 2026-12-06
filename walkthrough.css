@@ -1,0 +1,88 @@
+.walkthrough-lead{margin:30px 0 45px;max-width:630px}
+.walkthrough-lead h2{font:500 clamp(28px,4vw,42px)/1.15 var(--display);letter-spacing:-1.2px;margin:18px 0}
+.walkthrough-lead>p:not(.eyebrow){color:var(--muted)}
+.scroll-cue{display:flex;align-items:center;gap:12px;margin-top:25px;color:var(--muted);font-size:11px;letter-spacing:.02em}
+.scroll-cue-arrow{display:grid;place-items:center;width:32px;height:32px;border:1px solid #8cebc844;border-radius:50%;color:var(--mint);animation:scroll-hint 2s ease-in-out infinite}
+@keyframes scroll-hint{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.walkthrough{position:relative;margin:0 0 85px;min-height:600px}
+.scroll-opening{height:clamp(160px,30vh,300px);pointer-events:none}
+.walkthrough-browser{width:calc(100% - 520px);margin-inline:auto;border:1px solid #698b7a42;border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 90px #0008,0 0 75px #8cebc80c}
+.project-canvas{position:relative;overflow:hidden;height:600px;background:#eee9df}
+.project-canvas iframe{display:block;border:0;width:1440px;height:900px;max-width:none;transform-origin:top left;pointer-events:none}
+/* A softly curled paper edge follows the unfolding preview. */
+.sheet-edge{position:sticky;bottom:12px;z-index:1;width:calc(100% - 520px);height:36px;margin:-1px auto 0;pointer-events:none;overflow:hidden;border:1px solid #c5c0b4;border-top-color:#fffdf5;border-radius:0 0 14px 14px;background:repeating-linear-gradient(97deg,#ffffff08 0 1px,#60543b05 1px 2px,transparent 2px 5px),linear-gradient(180deg,#fffdf6 0%,#f5f1e6 30%,#e9e3d4 65%,#d1c9b7 89%,#b6ad9b 100%);box-shadow:0 14px 24px #0006,0 3px 5px #0003,inset 0 1px 0 #fffef9,inset 0 -2px 3px #958a7330}
+.sheet-edge::before{content:'';position:absolute;left:2%;right:2%;top:5px;height:1px;background:linear-gradient(90deg,transparent,#a79b8240 12%,#a79b8250 50%,#a79b8240 88%,transparent);box-shadow:0 1px 0 #fffdf8}
+.sheet-edge::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#ffffff66,transparent 70%);pointer-events:none}
+.sheet-edge-label{position:absolute;z-index:1;inset:0 18px;display:flex;align-items:center;justify-content:center;color:#746c5d;text-align:center;font:italic 12px/1.3 Georgia,serif;letter-spacing:.035em;white-space:nowrap;overflow:hidden;opacity:var(--sheet-label-opacity,1);text-shadow:0 1px 0 #fffaf2}
+.project-annotation{position:absolute;width:240px;z-index:2}
+.stage-gated .project-annotation{opacity:0;transition:opacity .45s ease}
+.stage-gated .project-annotation.stage-ready{opacity:1}
+.annotation--left{left:0;text-align:left}.annotation--right{right:0;text-align:left}
+.annotation-body{position:relative;padding:22px;background:linear-gradient(145deg,#1b352bf5,#101d19fa);border:1px solid #8cebc842;border-radius:20px;box-shadow:0 16px 32px #0007;transition:opacity .65s ease,transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:.12s}
+.annotation-body::after{content:none}
+.annotation--left .annotation-body::after{right:-8px}
+.annotation--right .annotation-body::after{left:-8px;transform:rotate(225deg)}
+.project-annotation .eyebrow{font-size:9px;letter-spacing:1.5px}
+.project-annotation h3{font:600 19px/1.3 var(--display);letter-spacing:-.4px;margin:12px 0}
+.project-annotation p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+.annotation-line{position:absolute;top:27px;width:48px;height:1px;background:var(--mint);transition:transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:.05s}
+.annotation--left .annotation-line{left:calc(100% + 10px);transform-origin:left}
+.annotation--right .annotation-line{right:calc(100% + 10px);transform-origin:right}
+.annotation-line::after{content:'';position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #8cebc81a}
+.project-annotation.visible .annotation-line::after{opacity:.9}
+@keyframes annotation-glow{0%,100%{box-shadow:0 0 0 5px #8cebc81a}50%{box-shadow:0 0 0 9px #8cebc811,0 0 18px #8cebc877}}
+.annotation--left .annotation-line::after{right:0}.annotation--right .annotation-line::after{left:0}
+.annotations-animated .annotation-body{opacity:0;transform:translateY(24px) scale(.97)}
+.annotations-animated .annotation--left .annotation-body{transform:translate(-18px,24px) scale(.97)}
+.annotations-animated .annotation--right .annotation-body{transform:translate(18px,24px) scale(.97)}
+.annotations-animated .annotation-line{transform:scaleX(0)}
+.annotations-animated .project-annotation.visible.stage-ready .annotation-body{opacity:1;transform:none}
+.annotations-animated .project-annotation.visible.stage-ready .annotation-line{transform:scaleX(1)}
+.annotations-animated:not(.stage-gated) .project-annotation.visible .annotation-body{opacity:1;transform:none}
+.annotations-animated:not(.stage-gated) .project-annotation.visible .annotation-line{transform:scaleX(1)}
+@media(max-width:1050px){.walkthrough-browser,.sheet-edge{width:calc(100% - 400px)}.project-annotation{width:185px}.annotation-body{padding:17px}.project-annotation h3{font-size:17px}.project-annotation p{font-size:12px}.annotation-line{width:28px}}
+@media(max-width:800px){.scroll-opening{height:clamp(150px,27vh,230px)}.walkthrough-browser,.sheet-edge{width:100%}.sheet-edge{height:30px;bottom:8px}.sheet-edge-label{font-size:10px}.walkthrough .browser-bar{font-size:8px;padding:10px}.project-annotation{width:min(250px,67%);text-align:left}.annotation--left{left:10px;right:auto}.annotation--right{right:10px;left:auto}.annotation-body{padding:16px}.project-annotation h3{font-size:19px;margin:10px 0}.project-annotation p{font-size:11px;line-height:1.6}.annotation-line{top:25px;width:20px}.walkthrough{margin-bottom:50px}}
+@media(prefers-reduced-motion:reduce){.annotation-body,.annotation-line,.stage-gated .project-annotation{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.scroll-cue-arrow,.annotation-line::after{animation:none!important}}
+
+/* The exposed reverse of the sheet bends above the moving reveal edge. */
+.sheet-edge{overflow:visible;perspective:650px;transform-style:preserve-3d;border-radius:0 0 9px 9px;height:24px;background:linear-gradient(180deg,#f7f2e7,#d7cdb9 72%,#b1a48c);box-shadow:0 16px 25px #0007}
+.sheet-curl{position:absolute;left:-1px;right:-1px;bottom:calc(100% - 1px);height:var(--curl-height,0px);display:block;transform-origin:50% 100%;transform:rotateX(var(--curl-angle,0deg));border:1px solid #d8ceba;border-bottom:0;border-radius:14px 14px 0 0;background:repeating-linear-gradient(93deg,#fff8 0 1px,transparent 1px 4px),linear-gradient(180deg,#fdfaf2 0%,#f0e9db 38%,#d1c2a6 75%,#a99a7d 94%,#e9dfca 100%);box-shadow:0 calc(-1 * var(--curl-shadow,30px)) 38px -18px #0007,inset 0 2px 0 #fffaf0;backface-visibility:visible;will-change:transform,height}
+.sheet-edge::before{z-index:2;top:0;left:0;right:0;background:#fff8;height:1px}
+.sheet-edge::after{inset:auto 0 100%;height:var(--curl-shadow,30px);background:linear-gradient(0deg,#0006,transparent);transform:translateY(calc(-1 * var(--curl-height,0px)));filter:blur(4px)}
+@media(max-width:800px){.sheet-edge{height:20px}}
+@media(prefers-reduced-motion:reduce){.sheet-curl,.sheet-edge::after{display:none}}
+
+/* Keep the bend within the sheet, then flatten it at its final edge. */
+.sheet-edge{clip-path:inset(-180px 0 -80px 0);height:calc(24px * var(--paper-end,1));border-bottom-width:0;box-shadow:0 10px 20px #0005}
+.sheet-curl{left:0;right:0;max-width:100%;border-radius:8px 8px 0 0;opacity:var(--paper-end,0);background:linear-gradient(180deg,#fffdf6,#f4edde 45%,#d6c9af 84%,#b8a889 96%,#e9dfca);box-shadow:0 -14px 24px -16px #0006,inset 0 1px 0 #fffaf0}
+.sheet-edge::after{opacity:var(--paper-end,0)}
+@media(max-width:800px){.sheet-edge{height:calc(20px * var(--paper-end,1))}}
+
+/* The selected project's own surface wraps around a compact curled edge. */
+.sheet-edge{height:calc(10px * var(--paper-end,1));border-radius:0 0 7px 7px;background:linear-gradient(#eee8dc,#b7aa91);border-top:0}
+.sheet-curl{overflow:hidden;border-radius:45% 45% 6px 6px / 7px 7px 5px 5px;border:0;transform-origin:50% 100%;background:#e8e0cf;box-shadow:0 -7px 12px -7px #0009,inset 0 -1px 0 #8a7d67}
+.sheet-curl-preview{display:block;position:absolute;left:0;top:0;width:1440px;max-width:none;border:0;pointer-events:none;transform-origin:top left;filter:brightness(.92) saturate(.85)}
+.sheet-curl::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0006 0%,#fff3 23%,transparent 42%,#0005 82%,#0009 100%);box-shadow:inset 0 1px 0 #ffffff40,inset 0 -1px 0 #0007}
+.sheet-edge-label{display:none}
+.sheet-edge::after{filter:blur(2px)}
+@media(max-width:800px){.sheet-edge{height:calc(8px * var(--paper-end,1))}}
+@media(prefers-reduced-motion:reduce){.sheet-curl-preview{display:none}}
+
+/* A solid sheet: only its geometry changes as it reaches the end. */
+.sheet-curl{opacity:1;background-color:#e8e0cf;isolation:isolate;backface-visibility:hidden}
+.sheet-curl-preview{opacity:1;background:#eee9df}
+
+/* The project itself wraps over an opaque surface. */
+.sheet-curl{opacity:1!important;background:#eee9df;isolation:isolate;transform:none!important;backface-visibility:visible;mix-blend-mode:normal;filter:none;overflow:hidden;border-radius:7px 7px 4px 4px;box-shadow:0 -5px 10px -5px #0009,inset 0 -1px 0 #0006}
+.sheet-curl-preview{display:block!important;opacity:1!important;background:#eee9df;filter:none;mix-blend-mode:normal}
+.sheet-curl::after{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(255,255,255,.14) 24%,transparent 46%,rgba(0,0,0,.22) 76%,rgba(0,0,0,.55) 100%);box-shadow:inset 0 1px 0 #ffffff35,inset 0 -1px 0 #0008}
+
+/* Reveal once: the fold advances down the document and never rolls back. */
+.scroll-opening{height:32px}
+.sheet-edge{position:absolute;bottom:auto;left:50%;margin:0;transform:translateX(-50%);z-index:3}
+.sheet-edge[hidden]{display:none}
+.sheet-expand{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:12px 20px;border:1px solid rgba(53,224,193,.35);border-radius:999px;background:#162b27;color:#75ebd4;font:600 13px var(--display);cursor:pointer;transition:background .2s,border-color .2s}
+.sheet-expand:hover:not(:disabled){background:#204039;border-color:#35e0c1}
+.sheet-expand:focus-visible{outline:2px solid #35e0c1;outline-offset:4px}
+.sheet-expand:disabled{color:var(--muted);border-color:var(--line);background:var(--panel);cursor:default}
+@media(max-width:800px){.scroll-opening{height:24px}}
