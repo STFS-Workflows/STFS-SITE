@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+/* Shared landing-page typography, surfaces and accents. */
+:root{--bg:#08090b;--panel:#14171c;--ink:#f2f4f7;--muted:#a7adb8;--mint:#35e0c1;--line:rgba(255,255,255,.08);--display:'Space Grotesk',sans-serif;--mono:'IBM Plex Mono',monospace}
+body{font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main,footer,.top{width:min(1240px,calc(100% - 40px))}
+.top{min-height:64px;border-color:var(--line)}
+.top .brand{gap:8px;font:700 19px var(--display);letter-spacing:.02em}
+.top .brand .brand-mark{display:block;width:30px;height:30px;flex:none;border-radius:50%;background:url('/logo_stfs.jpg') 53% 6% / 138% 138%;border:1.5px solid rgba(53,224,193,.45);box-shadow:0 0 12px rgba(53,224,193,.35);padding:0}
+.top .brand .brand-word{display:inline;font:700 19px var(--display);letter-spacing:.02em;border:0;padding:0}
+.top nav{gap:20px}.top nav a{font-size:14px}.top nav a:hover,.top nav [aria-current]{color:var(--ink)}
+.top nav .contact,.pill{border:0;border-radius:999px;background:var(--mint);color:var(--bg);font-weight:700;box-shadow:0 8px 25px rgba(53,224,193,.15),inset 0 1px 0 rgba(255,255,255,.35);transition:background .25s,box-shadow .25s}
+.top nav .contact:hover,.pill:hover{background:#4fe9cd;color:var(--bg);box-shadow:0 10px 30px rgba(53,224,193,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(53,224,193,.25);border-radius:999px;background:rgba(53,224,193,.14);color:var(--mint);font:500 12px/1.5 var(--mono);letter-spacing:.1em}
+.small-label,.coverflow-header p{font-family:var(--mono);letter-spacing:.1em}
+h1{font-weight:700;letter-spacing:-.045em;line-height:1.08}
+.case-lead,.intro-bottom p{line-height:1.65}
+.case-facts{border-color:var(--line);gap:12px;padding:20px 0}
+.case-facts>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.case-facts dt{color:var(--mint);font:500 10px/1.5 var(--mono);letter-spacing:.08em}
+.case-facts dd{font-weight:600}
+.filters button{border-color:rgba(255,255,255,.14)}
+.filters button.active{background:var(--mint);color:var(--bg)}
+.browser-bar{background:#14171c;border-bottom:1px solid var(--line);font-family:var(--mono);letter-spacing:.04em}
+.browser-dots{color:var(--mint)}
+.walkthrough-browser{border-color:rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.annotation-body{background:linear-gradient(145deg,#191d23,#101317);border-color:rgba(53,224,193,.25);box-shadow:0 18px 45px #0009,0 0 30px rgba(53,224,193,.06)}
+.annotation-body::after{background:#171b20;border-color:rgba(53,224,193,.25)}
+.project-annotation .eyebrow{font-size:9px;letter-spacing:.08em;padding:4px 8px}
+.project-annotation h3{font-weight:700}
+.scroll-cue-arrow{border-color:rgba(53,224,193,.35);background:rgba(53,224,193,.1)}
+.closing h2,.walkthrough-lead h2{font-weight:700}
+@media(max-width:800px){main,footer,.top{width:calc(100% - 32px)}.top{min-height:64px}.top .brand .brand-word{font-size:19px}.top nav{gap:12px}.top nav a{font-size:12px}.case-facts>div{padding:14px}.project-annotation h3{font-size:18px}}
+
+@media (max-width: 800px) {
+  .top { gap: 8px 20px; flex-wrap: wrap; padding-block: 10px; }
+  .top nav { gap: 0 14px; flex-wrap: wrap; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .top nav .contact { display: inline-flex; min-height: 44px; padding: 4px 10px; }
+  .case-intro h1 { font-size: clamp(32px, 8vw, 48px); text-wrap: balance; }
+  .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-facts dd { overflow-wrap: anywhere; }
+}
+
+:root[data-project-theme="fitbond"] {
+  --mint: #c4ff35;
+  --panel: #141716;
+  --bg: #090a0b;
+  --line: rgb(255 255 255 / 9%);
+}
+
+:root[data-project-theme="fitbond"] .top .brand .brand-mark {
+  border-color: rgb(196 255 53 / 45%);
+  box-shadow: 0 0 12px rgb(196 255 53 / 35%);
+}
+
+:root[data-project-theme="fitbond"] .eyebrow {
+  border-color: rgb(196 255 53 / 25%);
+  background: rgb(196 255 53 / 9%);
+}
+
+:root[data-project-theme="fitbond"] .top nav .contact,
+:root[data-project-theme="fitbond"] .pill {
+  box-shadow: 0 8px 25px rgb(196 255 53 / 15%), inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+:root[data-project-theme="fitbond"] .top nav .contact:hover,
+:root[data-project-theme="fitbond"] .pill:hover {
+  box-shadow: 0 10px 30px rgb(196 255 53 / 25%), inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+:root[data-project-theme="fitbond"] .annotation-body {
+  border-color: rgb(196 255 53 / 25%);
+  box-shadow: 0 18px 45px #0009, 0 0 30px rgb(196 255 53 / 6%);
+}
+
+:root[data-project-theme="fitbond"] .annotation-body::after {
+  border-color: rgb(196 255 53 / 25%);
+}
