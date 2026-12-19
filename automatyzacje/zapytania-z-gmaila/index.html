@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090b">
+  <title>Jak uporządkować zapytania z Gmaila? | STFS</title>
+  <meta name="description" content="Przykład automatyzacji Gmaila: klasyfikacja zapytania, zapis sprawy i szkic odpowiedzi do akceptacji przez zespół.">
+  <meta property="og:title" content="Jak uporządkować zapytania z Gmaila? | STFS"><meta property="og:description" content="Przykładowy przepływ od wiadomości do sprawdzonej odpowiedzi."><meta property="og:url" content="https://stfs.pl/automatyzacje/zapytania-z-gmaila/"><meta property="og:type" content="article">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/zapytania-z-gmaila/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/site.css?v=20261214-1">
+  <link rel="stylesheet" href="/assets/call-demo.css">
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a><nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/?temat=Automatyzacja%20AI&scenariusz=zapytania-z-gmaila#kontakt">Opisz swój projekt</a></nav><details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=zapytania-z-gmaila#kontakt">Opisz swój projekt</a></nav></details></div></header>
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/automatyzacje/">Automatyzacje</a><span aria-hidden="true">/</span><span aria-current="page">Zapytania z Gmaila</span></nav>
+    <p class="eyebrow">Skrzynka · przykładowy scenariusz</p><h1 class="page-title">Czy zdążysz z wyceną do południa?</h1>
+    <p class="page-lead">Magda szuka cateringu dla 40 osób. W mailu pomija datę. Czy Piotr zdąży dopytać o termin przed południem?</p>
+    <section id="call-demo" class="card" data-story="mail" hidden aria-label="Interaktywna historia – Gmail"></section>
+    <script type="application/json" id="story-frames">
+[
+  {
+    "time": "09:00",
+    "type": "intro",
+    "label": "Bez automatyzacji",
+    "title": "„Ile kosztuje lunch dla 40 osób?”",
+    "story": "Magda pisze z Katowic. Do południa chce porównać oferty. W mailu brakuje daty dostawy.",
+    "app": "Gmail · Odebrane",
+    "name": "Magda",
+    "note": "Catering · Katowice",
+    "extra": "40 osób"
+  },
+  {
+    "time": "10:30",
+    "type": "problem",
+    "label": "Bez automatyzacji",
+    "title": "18 nowych wiadomości",
+    "story": "Piotr odpowiada dostawcy i sprawdza faktury. Zapytanie Magdy przesuwa się w dół skrzynki.",
+    "app": "Gmail · Odebrane",
+    "name": "18 nowych",
+    "note": "Faktura za dostawę",
+    "extra": "Zapytanie Magdy · 09:00"
+  },
+  {
+    "time": "14:00",
+    "type": "loss",
+    "label": "Bez automatyzacji",
+    "title": "Dopiero teraz pada pytanie o datę",
+    "story": "Po pięciu godzinach Piotr otwiera mail. Magda chciała już mieć oferty, a on dopiero pyta o termin.",
+    "app": "Gmail · Wysłane",
+    "name": "Do Magdy",
+    "note": "Prośba o datę",
+    "extra": "Po 5 godzinach"
+  },
+  {
+    "time": "09:00",
+    "type": "rewind",
+    "label": "Z automatyzacją STFS",
+    "title": "Ten sam mail trafia do Piotra",
+    "story": "System rozpoznaje prośbę o wycenę. Zapisuje zapytanie i przypisuje je Piotrowi wraz z linkiem do rozmowy.",
+    "app": "Nowe zapytanie",
+    "name": "Catering",
+    "note": "Opiekun · Piotr",
+    "extra": "Otwórz wątek Magdy"
+  },
+  {
+    "time": "09:01",
+    "type": "task",
+    "label": "Z automatyzacją STFS",
+    "title": "Brakuje tylko daty",
+    "story": "AI odczytuje miasto i liczbę osób. W Gmailu zapisuje szkic z pytaniem o brakujący termin.",
+    "app": "CRM · Magda",
+    "name": "40 osób",
+    "note": "Katowice",
+    "extra": "Brakuje daty"
+  },
+  {
+    "time": "09:05",
+    "type": "check",
+    "label": "Z automatyzacją STFS",
+    "title": "„Na kiedy zaplanowali Państwo lunch?”",
+    "story": "Piotr sprawdza szkic i wysyła pytanie. Od maila Magdy minęło pięć minut.",
+    "app": "Gmail · Szkic",
+    "name": "Do Magdy",
+    "note": "Pytanie o termin",
+    "extra": "✓ Wysłane przez Piotra"
+  },
+  {
+    "time": "09:12",
+    "type": "done",
+    "label": "Z automatyzacją STFS",
+    "title": "„Na 18 czerwca”",
+    "story": "Po 12 minutach Piotr zna datę, miasto i liczbę gości. Może sprawdzić dostępność kuchni i przygotować ofertę.",
+    "app": "Gmail · Odpowiedź",
+    "name": "18 czerwca",
+    "note": "40 osób · Katowice",
+    "extra": "✓ Można zacząć wycenę"
+  }
+]
+    </script>
+    <script defer src="/assets/call-demo.js"></script>
+    <p class="scenario-label">Symulacja na fikcyjnych danych. Godziny i wyniki są przykładowe.</p>
+    <section class="comparison-grid" aria-label="Porównanie procesu">
+      <article class="comparison-card"><h2>Bez automatyzacji</h2><ol><li>Otwierasz mail i kopiujesz dane do CRM.</li><li>Sprawdzasz, czego brakuje do wyceny.</li><li>Piszesz odpowiedź i ustalasz, kto zajmie się ofertą.</li></ol></article>
+      <article class="comparison-card comparison-card--automated"><h2>Z automatyzacją STFS</h2><ol><li>System rozpoznaje prośbę o wycenę i zapisuje dane z linkiem do maila.</li><li>Przypisuje zapytanie handlowcowi. AI przygotowuje szkic odpowiedzi.</li><li>Handlowiec sprawdza treść i wysyła wiadomość.</li></ol><p class="scenario-summary">Po odpowiedzi klienta handlowiec może wrócić do całej rozmowy jednym kliknięciem.</p></article>
+    </section>
+    <section class="scenario-detail-grid" aria-label="Warunki i pomiar">
+      <article class="card"><h2>Co ustalamy przed wdrożeniem?</h2><ul class="plain-list"><li>Które wiadomości z Gmaila obsługujemy?</li><li>Jakie dane zapisujemy w CRM?</li><li>Kto zatwierdza odpowiedzi?</li></ul></article>
+      <article class="card"><h2>Co może pójść inaczej?</h2><p>System sprawdza, czy wątek jest już w CRM. Jeśli nie potrafi rozpoznać treści lub potrzebny jest załącznik, kieruje mail do ręcznej oceny.</p></article>
+      <article class="card"><h2>Jak sprawdzić efekt?</h2><p>Sprawdź, jak długo klienci czekają na pierwszą odpowiedź, ile zapytań pozostaje bez opiekuna i jak często trzeba poprawiać szkice.</p></article>
+      <article class="card"><h2>O czym decyduje zespół?</h2><p>Handlowiec sprawdza szczegóły i sam wysyła odpowiedź. To on ustala cenę i potwierdza termin.</p></article>
+    </section>
+    <section class="scenario-cta" aria-label="Kontakt"><p>Jakie pytania najczęściej trafiają do Twojej skrzynki? Napisz, gdzie zapisujesz dane do wyceny.</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=zapytania-z-gmaila#kontakt">Zapytaj o wdrożenie</a></section>
+    <p class="case-back"><a href="/automatyzacje/">← Wróć do katalogu automatyzacji</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

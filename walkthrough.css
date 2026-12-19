@@ -86,3 +86,24 @@
 .sheet-expand:focus-visible{outline:2px solid #35e0c1;outline-offset:4px}
 .sheet-expand:disabled{color:var(--muted);border-color:var(--line);background:var(--panel);cursor:default}
 @media(max-width:800px){.scroll-opening{height:24px}}
+
+.walkthrough .sheet-curl{background:linear-gradient(to bottom,#ffffff30,#0004),linear-gradient(95deg,#bbb9ae,#fffef7 42%,#c9c6bb)}
+.project-canvas.waiting:after{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(105deg,#13181c 30%,#243138 48%,#13181c 66%);background-size:230% 100%;animation:preview-loading 1.6s linear infinite}
+@keyframes preview-loading{to{background-position:-180% 0}}
+.preview-message:empty,[hidden]{display:none!important}
+.walkthrough.unavailable :is(.project-canvas,.sheet-edge,.scroll-opening){display:none}
+.walkthrough.unavailable,.walkthrough.unavailable .walkthrough-browser{height:auto!important;min-height:0}
+.walkthrough.unavailable .project-annotation{display:none}
+.browser-bar a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){
+.walkthrough .project-annotation{position:relative!important;inset:auto!important;width:100%!important;transform:none!important;margin:16px auto;max-width:100%}
+.walkthrough .project-annotation .annotation-body{opacity:1!important;transform:none!important;max-width:100%;width:100%;text-align:left}
+.walkthrough .annotation-line{display:none}
+.walkthrough .browser-bar{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){.project-canvas.waiting:after{animation:none}}
+
+.preview-cover{position:absolute;inset:0;display:block;background:#101419}
+.preview-cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sheet-expand{min-height:44px}
+@media(max-width:760px){.project-canvas.waiting{height:65svh}.walkthrough .browser-bar .browser-dots{display:none}}

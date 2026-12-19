@@ -1,0 +1,122 @@
+.process-line.process-animated::before { display: none; }
+.process-rail {
+  position: absolute;
+  top: 23px;
+  left: var(--process-start);
+  width: var(--process-length);
+  height: 2px;
+  background: #35e0c12b;
+  pointer-events: none;
+}
+.process-rail > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--process-distance);
+  background: linear-gradient(90deg, #16776c, #35e0c1 78%, #d2fff6);
+  box-shadow: 0 0 12px #35e0c16b;
+  transition: width .18s ease-out;
+}
+.process-rail > span::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d2fff6;
+  box-shadow: 0 0 9px 3px #35e0c1, 0 0 24px 7px #35e0c177;
+}
+.process-animated .process-step { z-index: 1; }
+.process-animated .process-node {
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+.process-animated .is-active h3 { color: #b7ffeb; }
+.process-animated .is-active p { color: #e4f4ed; }
+.process-animated .is-complete .process-node { border-color: #35e0c1; background: #11191b; }
+.process-animated .is-active .process-node {
+  background: #101b1d;
+  border-color: #b7ffeb;
+  box-shadow: 0 0 0 3px #35e0c125, 0 0 14px #35e0c14d;
+}
+.process-animated .is-active .process-node::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid #a6ffdf;
+  border-radius: 50%;
+  animation: process-arrival .75s var(--ease) both;
+}
+@keyframes process-arrival {
+  from { transform: scale(.85); opacity: .9; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+@media (max-width: 899px) {
+  .process-rail {
+    top: var(--process-start);
+    left: 23px;
+    width: 2px;
+    height: var(--process-length);
+  }
+  .process-rail > span {
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--process-distance);
+    background: linear-gradient(#16776c, #35e0c1 78%, #d2fff6);
+    transition: height .18s ease-out;
+  }
+  .process-rail > span::after { top: auto; right: -3px; bottom: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-rail > span { transition: none; }
+  .process-rail > span::after { display: none; }
+}
+
+@media (min-width: 900px) {
+  .process-line { padding-bottom: 54px; }
+  .process-step:nth-of-type(1) { top: 54px; }
+  .process-step:nth-of-type(2) { top: 36px; }
+  .process-step:nth-of-type(3) { top: 18px; }
+  .process-rail { top: 77px; transform: rotate(var(--process-angle, 0rad)); transform-origin: left center; }
+}
+.process-finale { position: absolute; inset: 50%; pointer-events: none; }
+.process-finale i {
+  position: absolute;
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--accent);
+  opacity: 0;
+}
+.process-finale i:nth-child(3n) { background: #ffe2a1; }
+@media (prefers-reduced-motion: no-preference) {
+  .process-animated:not(.process-finished) .is-active .process-node::after {
+    animation: process-arrival .75s var(--ease) both, process-idle-ring 2.2s .75s ease-out infinite;
+  }
+  @keyframes process-idle-ring {
+    0% { transform: scale(.98); opacity: .48; }
+    85%, 100% { transform: scale(1.5); opacity: 0; }
+  }
+  .process-finished .is-active .process-node {
+    animation: process-finale-glow 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes process-finale-glow {
+    from { box-shadow: 0 0 0 3px #35e0c125, 0 0 14px #35e0c14d; }
+    to { box-shadow: 0 0 0 5px #35e0c133, 0 0 23px #35e0c171; }
+  }
+  .process-finished .process-finale i { animation: process-fanfare 1s var(--ease) both; }
+  .process-finished .process-finale i:nth-child(even) { animation-delay: .1s; }
+  @keyframes process-fanfare {
+    0% { opacity: 0; transform: rotate(var(--ray-angle)) translateY(-15px) scale(.65); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(var(--ray-angle)) translateY(-82px) scale(.4); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .process-rail > span::after { animation: process-signal 1.7s ease-in-out infinite alternate; }
+  @keyframes process-signal {
+    from { box-shadow: 0 0 6px 2px #35e0c1, 0 0 14px 4px #35e0c144; }
+    to { box-shadow: 0 0 11px 4px #35e0c1, 0 0 25px 8px #35e0c177; }
+  }
+}

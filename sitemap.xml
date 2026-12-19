@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stfs.pl/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://stfs.pl/</loc></url>
+  <url><loc>https://stfs.pl/strony-internetowe.html</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/nieodebrany-telefon/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/zapytania-z-gmaila/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/opinie-klientow/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/arkusze-google/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/kontakt-po-wycenie/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/wolne-terminy/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/kontrola-platnosci/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/kosztorys-uslug/</loc></url>
+  <url><loc>https://stfs.pl/automatyzacje/brakujace-dokumenty/</loc></url>
 </urlset>

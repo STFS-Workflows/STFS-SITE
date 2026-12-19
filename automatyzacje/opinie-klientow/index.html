@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090b">
+  <title>Obsługa nowych opinii klientów | STFS</title>
+  <meta name="description" content="Przykład obiegu opinii klientów: powiadomienie, szkic odpowiedzi i akceptacja człowieka przed publikacją.">
+  <meta property="og:title" content="Obsługa nowych opinii klientów | STFS"><meta property="og:description" content="Przykład obiegu opinii z akceptacją odpowiedzi przez człowieka."><meta property="og:url" content="https://stfs.pl/automatyzacje/opinie-klientow/"><meta property="og:type" content="article">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/opinie-klientow/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/site.css?v=20261214-1">
+  <link rel="stylesheet" href="/assets/call-demo.css">
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a><nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/?temat=Automatyzacja%20AI&scenariusz=opinie-klientow#kontakt">Opisz swój projekt</a></nav><details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=opinie-klientow#kontakt">Opisz swój projekt</a></nav></details></div></header>
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/automatyzacje/">Automatyzacje</a><span aria-hidden="true">/</span><span aria-current="page">Opinie klientów</span></nav>
+    <p class="eyebrow">Opinie klientów · przykładowy scenariusz</p><h1 class="page-title">Kto odpowie na nową opinię?</h1>
+    <p class="page-lead">„Pyszny obiad, ale czekaliśmy 45 minut”. Zobacz, jak kierowniczka sprawdza, co się stało, zanim odpowie gościowi.</p>
+    <section id="call-demo" class="card" data-story="review" hidden aria-label="Interaktywna historia – Opinie klientów"></section>
+    <script type="application/json" id="story-frames">
+[
+  {
+    "time": "13:10",
+    "type": "intro",
+    "label": "Bez automatyzacji",
+    "title": "„Na obiad czekaliśmy 45 minut”",
+    "story": "Pan Adam chwali jedzenie, ale daje dwie gwiazdki. W restauracji trwa pora lunchu.",
+    "app": "Opinia pana Adama",
+    "name": "★★☆☆☆",
+    "note": "45 minut czekania",
+    "extra": "Nowy wpis"
+  },
+  {
+    "time": "16:00",
+    "type": "problem",
+    "label": "Bez automatyzacji",
+    "title": "Kto sprawdza dziś opinie?",
+    "story": "Wpis od prawie trzech godzin jest publiczny. Kierowniczka obsługuje salę i jeszcze go nie widziała.",
+    "app": "Profil restauracji",
+    "name": "★★☆☆☆",
+    "note": "Opinia z 13:10",
+    "extra": "Bez odpowiedzi"
+  },
+  {
+    "time": "20:00",
+    "type": "loss",
+    "label": "Bez automatyzacji",
+    "title": "Kelner skończył już zmianę",
+    "story": "Wieczorem kierowniczka odkrywa wpis. Pyta na czacie, co się wydarzyło. Na odpowiedź musi poczekać.",
+    "app": "Czat zespołu",
+    "name": "Pytanie do sali",
+    "note": "Co się stało przy lunchu?",
+    "extra": "Czeka na wyjaśnienie"
+  },
+  {
+    "time": "13:10",
+    "type": "rewind",
+    "label": "Z automatyzacją STFS",
+    "title": "Ta sama opinia trafia na telefon",
+    "story": "Kierowniczka dostaje ocenę, link do wpisu i propozycję odpowiedzi. Kelner wciąż jest na sali.",
+    "app": "Powiadomienie",
+    "name": "★★☆☆☆",
+    "note": "Pan Adam · 13:10",
+    "extra": "Otwórz opinię"
+  },
+  {
+    "time": "13:14",
+    "type": "task",
+    "label": "Z automatyzacją STFS",
+    "title": "„Tak, wydaliśmy dania za późno”",
+    "story": "Kelner potwierdza czas oczekiwania. Kierowniczka wie już, za co przeprosić gościa.",
+    "app": "Czat zespołu",
+    "name": "Kelner",
+    "note": "Potwierdzam opóźnienie",
+    "extra": "✓ Sprawdzono na sali"
+  },
+  {
+    "time": "13:18",
+    "type": "check",
+    "label": "Z automatyzacją STFS",
+    "title": "„Panie Adamie, przepraszamy”",
+    "story": "Kierowniczka dopisuje do szkicu, że zespół sprawdził opóźnienie. Sama decyduje o publikacji.",
+    "app": "Szkic po korekcie",
+    "name": "Do pana Adama",
+    "note": "Po korekcie",
+    "extra": "Czeka na zatwierdzenie"
+  },
+  {
+    "time": "13:20",
+    "type": "done",
+    "label": "Z automatyzacją STFS",
+    "title": "Gość dostaje konkretną odpowiedź",
+    "story": "Po 10 minutach kierowniczka publikuje odpowiedź. „Sprawdziliśmy to z obsługą. Przepraszamy za 45 minut czekania”.",
+    "app": "Profil restauracji",
+    "name": "Odpowiedź lokalu",
+    "note": "10 minut od wpisu",
+    "extra": "✓ Opublikowano"
+  }
+]
+    </script>
+    <script defer src="/assets/call-demo.js"></script>
+    <p class="scenario-label">Symulacja na fikcyjnych danych. Godziny i wyniki są przykładowe.</p>
+    <section class="comparison-grid" aria-label="Porównanie procesu">
+      <article class="comparison-card"><h2>Bez automatyzacji</h2><ol><li>Kierownik zagląda na profil, gdy ma wolną chwilę.</li><li>Odszukuje opinię i pyta zespół o przebieg wizyty.</li><li>Pisze odpowiedź od początku.</li></ol></article>
+      <article class="comparison-card comparison-card--automated"><h2>Z automatyzacją STFS</h2><ol><li>System wykrywa nową opinię i powiadamia kierownika.</li><li>W powiadomieniu są ocena, data i link do wpisu. AI proponuje treść odpowiedzi.</li><li>Kierownik sprawdza fakty, poprawia szkic i decyduje o publikacji.</li></ol><p class="scenario-summary">Zespół widzi, które opinie wciąż czekają na odpowiedź.</p></article>
+    </section>
+    <section class="scenario-detail-grid" aria-label="Warunki i pomiar">
+      <article class="card"><h2>Co ustalamy przed wdrożeniem?</h2><ul class="plain-list"><li>Z których profili możemy pobierać opinie?</li><li>Kto dostaje powiadomienia?</li><li>Które sprawy wymagają rozmowy z kierownikiem?</li></ul></article>
+      <article class="card"><h2>Co może pójść inaczej?</h2><p>Jeśli system straci dostęp do profilu, informuje o tym zespół. Sporne opinie kierownik wyjaśnia przed publikacją odpowiedzi.</p></article>
+      <article class="card"><h2>Jak sprawdzić efekt?</h2><p>Porównaj czas do pierwszej reakcji i liczbę opinii bez odpowiedzi. Sprawdź, które szkice wymagają najwięcej poprawek.</p></article>
+      <article class="card"><h2>O czym decyduje zespół?</h2><p>Osoba prowadząca profil sprawdza fakty i zatwierdza każdą publiczną odpowiedź.</p></article>
+    </section>
+    <section class="scenario-cta" aria-label="Kontakt"><p>Gdzie klienci zostawiają opinie o Twojej firmie? Napisz, kto dziś na nie odpowiada.</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=opinie-klientow#kontakt">Zapytaj o wdrożenie</a></section>
+    <p class="case-back"><a href="/automatyzacje/">← Wróć do katalogu automatyzacji</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

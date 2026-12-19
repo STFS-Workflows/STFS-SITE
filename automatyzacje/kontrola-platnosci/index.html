@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090b">
+  <title>Kontrola płatności | STFS</title>
+  <meta name="description" content="Trzy faktury po terminie, jeden przelew bez numeru faktury. Sprawdź, komu warto przypomnieć o płatności.">
+  <meta property="og:title" content="Kontrola płatności | STFS"><meta property="og:description" content="Trzy faktury po terminie, jeden przelew bez numeru faktury. Sprawdź, komu warto przypomnieć o płatności."><meta property="og:url" content="https://stfs.pl/automatyzacje/kontrola-platnosci/"><meta property="og:type" content="article">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/kontrola-platnosci/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/site.css?v=20261214-1">
+<link rel="stylesheet" href="/assets/call-demo.css">
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a><nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/?temat=Automatyzacja%20AI&scenariusz=kontrola-platnosci#kontakt">Opisz swój projekt</a></nav><details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=kontrola-platnosci#kontakt">Opisz swój projekt</a></nav></details></div></header>
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/automatyzacje/">Automatyzacje</a><span aria-hidden="true">/</span><span aria-current="page">Kontrola płatności</span></nav>
+    <p class="eyebrow">Finanse · przykładowy scenariusz</p>
+    <h1 class="page-title">Czy naprawdę brakuje 12 000 zł?</h1>
+    <p class="page-lead">Trzy faktury po terminie, jeden przelew bez numeru faktury. Sprawdź, komu warto przypomnieć o płatności.</p>
+    <section id="call-demo" class="card" data-story="cash" hidden aria-label="Symulacja – Kontrola płatności"></section>
+    <script type="application/json" id="story-frames">
+[
+  {
+    "time": "08:00",
+    "type": "intro",
+    "label": "Bez automatyzacji",
+    "title": "Kto jeszcze nie zapłacił?",
+    "story": "Ewa chce przypomnieć trzem firmom o płatności. Na rachunku jest już przelew na 1 800 zł.",
+    "app": "Faktury po terminie",
+    "name": "12 000 zł",
+    "note": "3 otwarte faktury",
+    "extra": "4 200 + 1 800 + 6 000"
+  },
+  {
+    "time": "08:20",
+    "type": "problem",
+    "label": "Bez automatyzacji",
+    "title": "Której faktury dotyczy wpłata?",
+    "story": "Ewa szuka potwierdzenia w mailach. W międzyczasie kolega wysyła przypomnienia z wczorajszej listy.",
+    "app": "Historia wpłat",
+    "name": "1 800 zł",
+    "note": "Tytuł „Za usługę”",
+    "extra": "Brak numeru faktury"
+  },
+  {
+    "time": "09:10",
+    "type": "loss",
+    "label": "Bez automatyzacji",
+    "title": "Klient musi się tłumaczyć",
+    "story": "Zamiast rozmawiać z dłużnikami, Ewa przeprasza klienta i szuka jego przelewu.",
+    "app": "Odpowiedź klienta",
+    "name": "„Już zapłaciłem”",
+    "note": "Wczoraj · 1 800 zł",
+    "extra": "Do wyjaśnienia"
+  },
+  {
+    "time": "08:00",
+    "type": "rewind",
+    "label": "Z automatyzacją STFS",
+    "title": "Najpierw sprawdźmy przelewy",
+    "story": "Przed przygotowaniem wiadomości system porównuje bieżące wpłaty z otwartymi fakturami.",
+    "app": "Uzgadnianie wpłat",
+    "name": "3 faktury",
+    "note": "Pobrano wpłaty",
+    "extra": "1 niejasna wpłata"
+  },
+  {
+    "time": "08:01",
+    "type": "task",
+    "label": "Z automatyzacją STFS",
+    "title": "Sama kwota to za mało",
+    "story": "Nadawca i kwota pasują, ale brakuje numeru faktury. System przekazuje tę pozycję Ewie.",
+    "app": "Do sprawdzenia",
+    "name": "1 800 zł",
+    "note": "Zgodny nadawca",
+    "extra": "Wstrzymano wysyłkę"
+  },
+  {
+    "time": "08:06",
+    "type": "check",
+    "label": "Z automatyzacją STFS",
+    "title": "Ewa potwierdza powiązanie",
+    "story": "Ewa sprawdza rozrachunki kontrahenta i przypisuje przelew. Klient znika z listy przypomnień.",
+    "app": "Decyzja Ewy",
+    "name": "Faktura nr 18",
+    "note": "1 800 zł",
+    "extra": "✓ Wpłata potwierdzona"
+  },
+  {
+    "time": "08:08",
+    "type": "done",
+    "label": "Z automatyzacją STFS",
+    "title": "Dwa przypomnienia zamiast trzech",
+    "story": "Ewa zatwierdza dwa maile. Widzi, ile pieniędzy wciąż czeka na wpłatę i kiedy ponowić kontakt.",
+    "app": "Do przypomnienia",
+    "name": "10 200 zł",
+    "note": "4 200 zł + 6 000 zł",
+    "extra": "2 wiadomości"
+  }
+]
+    </script>
+    <script defer src="/assets/call-demo.js?v=2"></script>
+    <p class="scenario-label">Symulacja na fikcyjnych danych. Czasy i wyniki są przykładowe.</p>
+    <section class="scenario-detail-grid" aria-label="Warunki i pomiar">
+      <article class="card"><h2>Co ustalamy przed wdrożeniem?</h2><p>Skąd pobierzemy aktualne wpłaty i faktury? Kto zatwierdza przypomnienia?</p></article>
+      <article class="card"><h2>Kiedy potrzebny jest człowiek?</h2><p>Niepełne dane, sporne faktury i częściowe wpłaty wymagają sprawdzenia przed wysyłką.</p></article>
+      <article class="card"><h2>Jak sprawdzić efekt?</h2><p>Sprawdź czas uzgadniania wpłat i liczbę błędnych przypomnień.</p></article>
+    </section>
+    <section class="scenario-cta" aria-label="Kontakt"><p>Z jakiego programu do faktur korzystasz i jak sprawdzasz przelewy?</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI&amp;scenariusz=kontrola-platnosci#kontakt">Zapytaj o wdrożenie</a></section>
+    <p class="case-back"><a href="/automatyzacje/#katalog">← Wróć do katalogu automatyzacji</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090b">
+  <title>Co dzieje się po nieodebranym telefonie? | STFS</title>
+  <meta name="description" content="Przykład obsługi nieodebranego połączenia: sprawa trafia do kolejki, zespół widzi osobę odpowiedzialną i zapisuje wynik oddzwonienia.">
+  <meta property="og:title" content="Co dzieje się po nieodebranym telefonie? | STFS"><meta property="og:description" content="Przykładowy przebieg od nieodebranego połączenia do przypisanej sprawy."><meta property="og:url" content="https://stfs.pl/automatyzacje/nieodebrany-telefon/"><meta property="og:type" content="article">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/nieodebrany-telefon/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/site.css?v=20261214-1">
+<link rel="stylesheet" href="/assets/call-demo.css">
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a><nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/?temat=Automatyzacja%20AI&scenariusz=nieodebrany-telefon#kontakt">Opisz swój projekt</a></nav><details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=nieodebrany-telefon#kontakt">Opisz swój projekt</a></nav></details></div></header>
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/automatyzacje/">Automatyzacje</a><span aria-hidden="true">/</span><span aria-current="page">Nieodebrany telefon</span></nav>
+    <p class="eyebrow">Telefon · przykładowy scenariusz</p><h1 class="page-title">Nikt nie odebrał. Kto oddzwoni?</h1>
+    <p class="page-lead">Marta chce przyjść w piątek. Porównaj, co dzieje się z ostatnim wolnym terminem, gdy salon oddzwania po 48 minutach albo po 6.</p>
+    <section id="call-demo" class="card" hidden aria-label="Symulacja nieodebranego połączenia"></section>
+    <script type="application/json" id="story-frames">
+[
+  {
+    "time": "11:42",
+    "type": "ring",
+    "label": "Bez automatyzacji",
+    "title": "Ostatni wolny termin w piątek",
+    "story": "Marta dzwoni do salonu. W grafiku zostało jedno miejsce o 16:30. Obie fryzjerki są zajęte.",
+    "app": "Połączenie przychodzące",
+    "name": "Marta",
+    "note": "••• ••• 482"
+  },
+  {
+    "time": "11:43",
+    "type": "miss",
+    "label": "Bez automatyzacji",
+    "title": "„Myślałam, że ty oddzwonisz”",
+    "story": "Ania liczy na Kasię, Kasia na Anię. Po kolejnym telefonie numer Marty znika z góry listy.",
+    "app": "Ostatnie połączenia",
+    "name": "Marta",
+    "note": "Nieodebrane · 11:42",
+    "extra": "Brak osoby odpowiedzialnej"
+  },
+  {
+    "time": "12:30",
+    "type": "lost",
+    "label": "Bez automatyzacji",
+    "title": "„Już się umówiłam, dziękuję”",
+    "story": "Ania oddzwania po 48 minutach. Marta wybrała inny salon. Piątek o 16:30 nadal jest wolny.",
+    "app": "Połączenie wychodzące",
+    "name": "Marta",
+    "note": "Rozmowa zakończona",
+    "extra": "Piątek · 16:30 nadal wolny"
+  },
+  {
+    "time": "11:42",
+    "type": "rewind",
+    "label": "Z automatyzacją STFS",
+    "title": "Ten sam telefon. Kto ma dyżur?",
+    "story": "Nikt nie odbiera. Centrala przekazuje numer, a system sprawdza grafik recepcji. Dziś dyżuruje Ania.",
+    "app": "Telefon recepcji",
+    "name": "Marta",
+    "note": "Nieodebrane · 11:42",
+    "extra": "Na dyżurze · Ania"
+  },
+  {
+    "time": "11:43",
+    "type": "task",
+    "label": "Z automatyzacją STFS",
+    "title": "„Aniu, oddzwoń do Marty”",
+    "story": "Na wspólnej liście pojawia się numer Marty i nazwisko opiekunki. Kasia widzi, że zadanie trafiło do Ani.",
+    "app": "Zadania recepcji",
+    "name": "Oddzwoń do Marty",
+    "note": "Przypisano do Ani",
+    "extra": "Do zrobienia · ••• ••• 482"
+  },
+  {
+    "time": "11:48",
+    "type": "remind",
+    "label": "Z automatyzacją STFS",
+    "title": "Minęło pięć minut od przypisania",
+    "story": "Zadanie nadal jest otwarte. Ania dostaje przypomnienie, kończy strzyżenie i oddzwania.",
+    "app": "Przypomnienie",
+    "name": "Marta",
+    "note": "Nieodebrane · 11:42",
+    "extra": "Ania oddzwania…"
+  },
+  {
+    "time": "11:49",
+    "type": "done",
+    "label": "Z automatyzacją STFS",
+    "title": "„Piątek o 16:30? Pasuje!”",
+    "story": "Marta czekała na telefon 6 minut zamiast 48. Ania wpisuje wizytę do kalendarza i zamyka zadanie.",
+    "app": "Kalendarz salonu",
+    "name": "Marta",
+    "note": "Piątek · 16:30",
+    "extra": "✓ Wizyta potwierdzona"
+  }
+]
+    </script>
+    <script defer src="/assets/call-demo.js"></script>
+    <p class="scenario-label">Przykładowa historia. Czas oczekiwania i wynik rozmowy są fikcyjne.</p>
+    <section class="comparison-grid" aria-label="Porównanie procesu">
+      <article class="comparison-card"><h2>Bez automatyzacji</h2><ol><li>Numer zostaje w historii połączeń.</li><li>Obie recepcjonistki mogą sądzić, że koleżanka już oddzwoniła.</li><li>Żeby to sprawdzić, trzeba przejrzeć połączenia i dopytać zespół.</li></ol></article>
+      <article class="comparison-card comparison-card--automated"><h2>Z automatyzacją STFS</h2><ol><li>Centrala zgłasza nieodebrane połączenie.</li><li>System przydziela zadanie osobie na dyżurze i przypomina o nim, jeśli nadal jest otwarte.</li><li>Po rozmowie pracownik zapisuje wynik na wspólnej liście.</li></ol><p class="scenario-summary">Przy zmianie dyżuru od razu widać, kto jeszcze czeka na telefon.</p></article>
+    </section>
+    <section class="scenario-detail-grid" aria-label="Warunki i pomiar">
+      <article class="card"><h2>Co ustalamy przed wdrożeniem?</h2><ul class="plain-list"><li>Czy centrala przekazuje informacje o nieodebranych połączeniach?</li><li>Gdzie zespół sprawdza zadania i kto ma dyżur?</li><li>Po jakim czasie wysłać przypomnienie?</li></ul></article>
+      <article class="card"><h2>Co może pójść inaczej?</h2><p>Gdy ktoś odbierze na innym aparacie, zadanie nie powstaje. Ponowne zgłoszenie tego samego połączenia nie tworzy duplikatu. Przy zastrzeżonym numerze zespół widzi, że nie może oddzwonić.</p></article>
+      <article class="card"><h2>Jak sprawdzić efekt?</h2><p>Porównaj czas do pierwszej próby oddzwonienia oraz liczbę połączeń bez odpowiedzi na koniec zmiany.</p></article>
+      <article class="card"><h2>O czym decyduje zespół?</h2><p>Pracownik rozmawia z klientem, ustala termin i zapisuje wynik. Jeśli klient nie odbierze, pracownik wyznacza kolejną próbę.</p></article>
+    </section>
+    <section class="scenario-cta" aria-label="Kontakt"><p>Jak dziś dzielicie się oddzwanianiem? Podaj nazwę centrali i opisz, kto odbiera telefony.</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=nieodebrany-telefon#kontakt">Zapytaj o wdrożenie</a></section>
+    <p class="case-back"><a href="/automatyzacje/">← Wróć do katalogu automatyzacji</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

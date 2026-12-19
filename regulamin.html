@@ -4,57 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Regulamin: STFS</title>
-<meta name="description" content="Regulamin świadczenia usług drogą elektroniczną przez STFS: zasady korzystania ze strony, formularza rezerwacji i asystenta AI.">
+<meta name="description" content="Regulamin świadczenia usług drogą elektroniczną przez STFS: zasady korzystania ze strony, kontaktu i asystenta AI.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="logo_stfs.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-</noscript>
-<link rel="stylesheet" href="styles.css?v=20260917g">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css?v=20261027a">
+<link rel="stylesheet" href="/site.css?v=20261214-1">
 </head>
 <body>
 
-<canvas id="grain"></canvas>
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Pomiń nawigację</a>
+<header class="site-header"><div class="container site-header-inner">
+  <a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a>
+  <nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/#kontakt">Opisz swój projekt</a></nav>
+  <details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/#kontakt">Opisz swój projekt</a></nav></details>
+</div></header>
 
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="/#top" class="brand" aria-label="STFS, strona główna">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-word">STFS</span>
-    </a>
-    <nav class="nav-links">
-      <a href="/#onas">O nas</a>
-      <a href="/#uslugi">Usługi</a>
-      <a href="/#jak-to-dziala">Jak to działa</a>
-      <a href="/#wspolpraca">Współpraca</a>
-      <a href="/#konsultacja">Konsultacja</a>
-    </nav>
-    <a href="/#konsultacja" class="btn btn-primary btn-nav">Umów konsultację</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <nav class="nav-mobile" id="navMobile">
-    <a href="/#onas">O nas</a>
-    <a href="/#uslugi">Usługi</a>
-    <a href="/#jak-to-dziala">Jak to działa</a>
-    <a href="/#wspolpraca">Współpraca</a>
-    <a href="/#konsultacja">Konsultacja</a>
-    <a href="/#konsultacja" class="btn btn-primary">Umów konsultację</a>
-  </nav>
-</header>
-
-<main>
+<main id="main" tabindex="-1">
   <section class="legal">
     <div class="section-inner legal-inner">
       <span class="eyebrow">PRAWNE</span>
       <h1 class="section-title">Regulamin świadczenia usług drogą elektroniczną</h1>
-      <p class="legal-updated">Ostatnia aktualizacja: 28 lipca 2026</p>
+      <p class="legal-updated">Ostatnia aktualizacja: 14 grudnia 2026</p>
 
       <h2>1. Postanowienia ogólne</h2>
       <p>Niniejszy regulamin określa zasady korzystania ze strony internetowej STFS oraz świadczenia za jej pośrednictwem usług drogą elektroniczną w rozumieniu ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną.</p>
@@ -64,34 +38,33 @@
       <ul>
         <li><strong>Strona</strong>: serwis internetowy dostępny pod adresem stfs.pl</li>
         <li><strong>Użytkownik</strong>: każda osoba odwiedzająca Stronę lub korzystająca z jej funkcji</li>
-        <li><strong>Usługi elektroniczne</strong>: formularz rezerwacji konsultacji, asystent AI (chatbot) oraz formularze kontaktowe dostępne na Stronie</li>
+        <li><strong>Usługi elektroniczne</strong>: asystent AI (chatbot) dostępny na Stronie</li>
       </ul>
 
       <h2>3. Rodzaj i zakres usług świadczonych drogą elektroniczną</h2>
       <p>Za pośrednictwem Strony Usługodawca umożliwia Użytkownikowi:</p>
       <ul>
-        <li>zapoznanie się z ofertą STFS (automatyzacje AI, strony internetowe, wsparcie marketingu, startupy dla firm)</li>
-        <li>rezerwację bezpłatnej, 30-minutowej konsultacji za pomocą panelu rezerwacji (obsługiwanego przez zewnętrzną platformę Cal.com)</li>
+        <li>zapoznanie się z ofertą STFS (automatyzacje AI, strony internetowe i wsparcie marketingu)</li>
         <li>zadawanie pytań dotyczących oferty STFS za pomocą asystenta AI (chatbota) dostępnego na Stronie</li>
-        <li>kontakt drogą mailową lub telefoniczną</li>
+        <li>wysłanie zapytania przez formularz projektu albo kontakt drogą mailową</li>
       </ul>
-      <p>Korzystanie z powyższych usług jest bezpłatne. Treści prezentowane na Stronie mają charakter informacyjny i nie stanowią oferty handlowej w rozumieniu art. 66 Kodeksu Cywilnego, są zaproszeniem do rozpoczęcia rozmów (art. 71 Kodeksu Cywilnego). Wiążące warunki współpracy ustalane są indywidualnie po konsultacji.</p>
+      <p>Korzystanie z funkcji Strony jest bezpłatne. Treści prezentowane na Stronie mają charakter informacyjny i nie stanowią oferty handlowej w rozumieniu art. 66 Kodeksu Cywilnego; są zaproszeniem do rozpoczęcia rozmów (art. 71 Kodeksu Cywilnego). Warunki współpracy ustalane są indywidualnie po poznaniu zakresu projektu.</p>
 
       <h2>4. Warunki techniczne korzystania ze Strony</h2>
       <p>Do korzystania ze Strony niezbędne są: urządzenie z dostępem do internetu, aktualna przeglądarka internetowa z włączoną obsługą JavaScript oraz plików cookies. Usługodawca nie ponosi odpowiedzialności za problemy techniczne wynikające z niewłaściwej konfiguracji sprzętu lub oprogramowania Użytkownika.</p>
 
       <h2>5. Zasady korzystania z asystenta AI</h2>
-      <p>Asystent AI dostępny na Stronie to narzędzie oparte na modelu językowym, które odpowiada na pytania wyłącznie na podstawie zdefiniowanej wiedzy o STFS. Odpowiedzi generowane są automatycznie i mogą zawierać nieścisłości, nie stanowią wiążącej oferty, porady prawnej, finansowej ani profesjonalnej i nie zastępują indywidualnej konsultacji z zespołem STFS.</p>
+      <p>Asystent AI dostępny na Stronie to narzędzie oparte na modelu językowym, które odpowiada na pytania na podstawie zdefiniowanej wiedzy o STFS. Odpowiedzi powstają automatycznie, mogą zawierać nieścisłości i nie stanowią wiążącej oferty ani porady prawnej, finansowej lub profesjonalnej. Informacje o projekcie można uzyskać bezpośrednio od zespołu STFS.</p>
       <p>Zabronione jest wykorzystywanie asystenta AI w sposób niezgodny z jego przeznaczeniem, w tym: zautomatyzowane wysyłanie masowych zapytań, próby obejścia zabezpieczeń, wprowadzanie treści niezgodnych z prawem, obraźliwych lub naruszających prawa osób trzecich. Usługodawca zastrzega sobie prawo do ograniczenia dostępu do tej funkcji Użytkownikom naruszającym niniejszy punkt.</p>
 
-      <h2>6. Zasady rezerwacji konsultacji</h2>
-      <p>Rezerwacja terminu konsultacji odbywa się za pośrednictwem panelu Cal.com osadzonego na Stronie. Warunkiem rezerwacji jest podanie prawdziwych danych kontaktowych (imię, adres e-mail). Zmiana lub odwołanie terminu możliwe jest za pośrednictwem linku w mailu potwierdzającym lub poprzez kontakt na adres <a href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a>.</p>
+      <h2>6. Kontakt w sprawie projektu</h2>
+      <p>Zapytania dotyczące projektów można przesłać przez formularz na Stronie albo na adres <a href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a>.</p>
 
       <h2>7. Prawa i obowiązki Użytkownika</h2>
       <p>Użytkownik zobowiązany jest do korzystania ze Strony w sposób zgodny z prawem, dobrymi obyczajami oraz niniejszym regulaminem, w szczególności do niepodawania nieprawdziwych danych oraz niepodejmowania działań mogących zakłócić działanie Strony lub usług elektronicznych.</p>
 
       <h2>8. Odpowiedzialność</h2>
-      <p>Usługodawca dokłada starań, aby informacje na Stronie były aktualne i rzetelne, jednak nie gwarantuje ich całkowitej bezbłędności. Usługodawca nie ponosi odpowiedzialności za przerwy w dostępności Strony wynikające z przyczyn technicznych, w tym leżących po stronie dostawców zewnętrznych usług (Cal.com, dostawca modelu AI, hosting).</p>
+      <p>Usługodawca dokłada starań, aby informacje na Stronie były aktualne i rzetelne, jednak nie gwarantuje ich całkowitej bezbłędności. Usługodawca nie ponosi odpowiedzialności za przerwy w dostępności Strony wynikające z przyczyn technicznych, w tym leżących po stronie dostawców zewnętrznych usług (dostawca modelu AI, hosting).</p>
 
       <h2>9. Postępowanie reklamacyjne</h2>
       <p>Reklamacje dotyczące funkcjonowania Strony lub usług elektronicznych można zgłaszać na adres <a href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a>, podając opis zgłaszanego problemu. Reklamacje rozpatrywane są w terminie 14 dni roboczych od otrzymania zgłoszenia.</p>
@@ -105,60 +78,8 @@
   </section>
 </main>
 
-<footer class="footer">
-  <div class="section-inner footer-inner">
-    <div class="footer-links">
-      <div class="footer-col">
-        <span class="footer-heading">Nawigacja</span>
-        <a href="/#onas">O nas</a>
-        <a href="/#uslugi">Usługi</a>
-        <a href="/#jak-to-dziala">Jak to działa</a>
-        <a href="/#wspolpraca">Współpraca</a>
-        <a href="/#konsultacja">Konsultacja</a>
-      </div>
-      <div class="footer-col">
-        <span class="footer-heading">Kontakt</span>
-        <a href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a>
-        <span>STFS AI STUDIO Sp. z o.o.</span>
-        <span>ul. Św. Jana 11 / 4, 40-012 Katowice</span>
-      </div>
-      <div class="footer-col">
-        <span class="footer-heading">Prawne</span>
-        <a href="polityka-prywatnosci">Polityka prywatności</a>
-        <a href="regulamin">Regulamin</a>
-      </div>
-    </div>
-  </div>
-  <div class="section-inner footer-bottom">
-    <span>© 2026 STFS · <a href="polityka-prywatnosci">Polityka prywatności</a> · <a href="regulamin">Regulamin</a></span>
-  </div>
-</footer>
+<footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice · <a href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a></p></div></footer>
 
-<!-- CHAT WIDGET -->
-<div class="chat-widget" id="chatWidget">
-  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asystent AI STFS" aria-hidden="true">
-    <div class="chat-head">
-      <span class="chat-head-avatar" aria-hidden="true"></span>
-      <div class="chat-head-text">
-        <span class="chat-head-title">Asystent STFS</span>
-        <span class="chat-head-status"><span class="status-dot" aria-hidden="true"></span> Online 24/7</span>
-      </div>
-      <button type="button" class="chat-close" id="chatClose" aria-label="Zamknij czat"><svg class="icon" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
-    </div>
-    <div class="chat-body" id="chatBody">
-      <div class="chat-msg ai">Cześć! Jestem asystentem AI STFS. Zapytaj mnie o nasze usługi, proces współpracy albo umówienie darmowej konsultacji.</div>
-    </div>
-    <form class="chat-input-row" id="chatForm">
-      <input type="text" id="chatInput" placeholder="Napisz wiadomość…" autocomplete="off" maxlength="500" required>
-      <button type="submit" class="chat-send" aria-label="Wyślij"><svg class="icon" viewBox="0 0 256 256"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></button>
-    </form>
-  </div>
-  <button type="button" class="chat-toggle" id="chatToggle" aria-label="Otwórz czat z asystentem AI">
-    <svg class="icon" id="chatToggleIconOpen" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></svg>
-    <svg class="icon" id="chatToggleIconClose" style="display:none" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
-  </button>
-</div>
-
-<script src="script.js?v=20260917g" defer></script>
+<script src="/script.js?v=20261214-1" defer></script>
 </body>
 </html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090b">
+  <title>Zapełnianie wolnych terminów | STFS</title>
+  <meta name="description" content="Klientka odwołuje wizytę wartą 250 zł. Do jej rozpoczęcia zostały cztery godziny. Kasia od tygodnia czeka na miejsce.">
+  <meta property="og:title" content="Zapełnianie wolnych terminów | STFS"><meta property="og:description" content="Klientka odwołuje wizytę wartą 250 zł. Do jej rozpoczęcia zostały cztery godziny. Kasia od tygodnia czeka na miejsce."><meta property="og:url" content="https://stfs.pl/automatyzacje/wolne-terminy/"><meta property="og:type" content="article">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/wolne-terminy/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/site.css?v=20261214-1">
+<link rel="stylesheet" href="/assets/call-demo.css">
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a><nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/?temat=Automatyzacja%20AI&scenariusz=wolne-terminy#kontakt">Opisz swój projekt</a></nav><details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=wolne-terminy#kontakt">Opisz swój projekt</a></nav></details></div></header>
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/automatyzacje/">Automatyzacje</a><span aria-hidden="true">/</span><span aria-current="page">Zapełnianie wolnych terminów</span></nav>
+    <p class="eyebrow">Rezerwacje · przykładowy scenariusz</p>
+    <h1 class="page-title">Kto zajmie fotel o 14:00?</h1>
+    <p class="page-lead">Klientka odwołuje wizytę wartą 250 zł. Do jej rozpoczęcia zostały cztery godziny. Kasia od tygodnia czeka na miejsce.</p>
+    <section id="call-demo" class="card" data-story="slot" hidden aria-label="Symulacja – Zapełnianie wolnych terminów"></section>
+    <script type="application/json" id="story-frames">
+[
+  {
+    "time": "10:00",
+    "type": "intro",
+    "label": "Bez automatyzacji",
+    "title": "„Dziś nie dam rady”",
+    "story": "Klientka odwołuje koloryzację. W środku dnia zwalniają się dwie godziny pracy fryzjerki.",
+    "app": "Grafik salonu",
+    "name": "Dziś · 14:00",
+    "note": "Koloryzacja · 250 zł",
+    "extra": "Odwołano"
+  },
+  {
+    "time": "10:15",
+    "type": "problem",
+    "label": "Bez automatyzacji",
+    "title": "Kasia nie widzi ogłoszenia",
+    "story": "Recepcja publikuje relację. Kasia jest w pracy i rzadko zagląda na Instagram.",
+    "app": "Relacja salonu",
+    "name": "Wolny termin",
+    "note": "Dziś o 14:00",
+    "extra": "Brak rezerwacji"
+  },
+  {
+    "time": "14:00",
+    "type": "loss",
+    "label": "Bez automatyzacji",
+    "title": "Termin właśnie przepadł",
+    "story": "Kasia odczyta ogłoszenie po pracy. Salon nie ma już komu sprzedać dzisiejszego terminu.",
+    "app": "Grafik salonu",
+    "name": "14:00–16:00",
+    "note": "Pusty fotel",
+    "extra": "2 godziny bez wizyty"
+  },
+  {
+    "time": "10:00",
+    "type": "rewind",
+    "label": "Z automatyzacją STFS",
+    "title": "A gdyby zapytać Kasię od razu?",
+    "story": "Po odwołaniu system porównuje usługę, czas trwania i dostępność osób z listy oczekujących.",
+    "app": "Lista oczekujących",
+    "name": "Koloryzacja",
+    "note": "Po 13:00 · 2 godz.",
+    "extra": "1 dopasowanie"
+  },
+  {
+    "time": "10:01",
+    "type": "task",
+    "label": "Z automatyzacją STFS",
+    "title": "„Zwolniło się miejsce na dziś”",
+    "story": "Kasia wcześniej poprosiła o SMS. Otwiera link, sprawdza godzinę i wybiera rezerwację.",
+    "app": "SMS do Kasi",
+    "name": "Dziś · 14:00",
+    "note": "Pasuje Ci termin?",
+    "extra": "Zobacz termin →"
+  },
+  {
+    "time": "10:04",
+    "type": "check",
+    "label": "Z automatyzacją STFS",
+    "title": "Czy fotel nadal jest wolny?",
+    "story": "System ponownie sprawdza grafik i blokuje termin na czas zapisu. Dopiero wtedy wysyła potwierdzenie.",
+    "app": "Kalendarz",
+    "name": "14:00–16:00",
+    "note": "Kasia · koloryzacja",
+    "extra": "✓ Zapisano"
+  },
+  {
+    "time": "14:00",
+    "type": "done",
+    "label": "Z automatyzacją STFS",
+    "title": "Kasia siada na fotelu",
+    "story": "W tej historii od odwołania do nowej rezerwacji minęły cztery minuty. Salon wykorzystał pełne dwie godziny.",
+    "app": "Grafik salonu",
+    "name": "Kasia",
+    "note": "Koloryzacja · 250 zł",
+    "extra": "✓ Wizyta rozpoczęta"
+  }
+]
+    </script>
+    <script defer src="/assets/call-demo.js?v=2"></script>
+    <p class="scenario-label">Symulacja na fikcyjnych danych. Czasy i wyniki są przykładowe.</p>
+    <section class="scenario-detail-grid" aria-label="Warunki i pomiar">
+      <article class="card"><h2>Co ustalamy przed wdrożeniem?</h2><p>Czy kalendarz pozwala zablokować termin? Jak zbieracie zgłoszenia na listę oczekujących?</p></article>
+      <article class="card"><h2>Kiedy potrzebny jest człowiek?</h2><p>Jeśli ktoś już zajął termin, druga osoba zobaczy aktualny grafik i pozostanie na liście.</p></article>
+      <article class="card"><h2>Jak sprawdzić efekt?</h2><p>Policz odwołane wizyty, które udało się zastąpić zrealizowanymi rezerwacjami.</p></article>
+    </section>
+    <section class="scenario-cta" aria-label="Kontakt"><p>Jakiego kalendarza używasz i ile wizyt klienci odwołują w ostatniej chwili?</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI&amp;scenariusz=wolne-terminy#kontakt">Zapytaj o wdrożenie</a></section>
+    <p class="case-back"><a href="/automatyzacje/#katalog">← Wróć do katalogu automatyzacji</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

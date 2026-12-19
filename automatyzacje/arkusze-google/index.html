@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090b">
+  <title>Automatyzacja porządkowania danych w arkuszu | STFS</title>
+  <meta name="description" content="Przykład porządkowania danych z plików i formularzy: walidacja, wykrywanie duplikatów, zapis oraz raport wyjątków.">
+  <meta property="og:title" content="Automatyzacja porządkowania danych w arkuszu | STFS"><meta property="og:description" content="Przykładowy przepływ od importu do raportu z wyjątkami."><meta property="og:url" content="https://stfs.pl/automatyzacje/arkusze-google/"><meta property="og:type" content="article">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/arkusze-google/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/site.css?v=20261214-1">
+  <link rel="stylesheet" href="/assets/call-demo.css">
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a><nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/?temat=Automatyzacja%20AI&scenariusz=arkusze-google#kontakt">Opisz swój projekt</a></nav><details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=arkusze-google#kontakt">Opisz swój projekt</a></nav></details></div></header>
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="/automatyzacje/">Automatyzacje</a><span aria-hidden="true">/</span><span aria-current="page">Dane w arkuszu</span></nav>
+    <p class="eyebrow">Arkusze · przykładowy scenariusz</p><h1 class="page-title">Czy to zamówienie już jest w arkuszu?</h1>
+    <p class="page-lead">Jedna sprzedaż za 360 zł trafia do pliku dwa razy. Sprawdź, skąd bierze się różnica w raporcie i kto zatwierdza wynik.</p>
+    <section id="call-demo" class="card" data-story="sheet" hidden aria-label="Interaktywna historia – Arkusze Google"></section>
+    <script type="application/json" id="story-frames">
+[
+  {
+    "time": "08:00",
+    "type": "intro",
+    "label": "Bez automatyzacji",
+    "title": "Jedno zamówienie, dwa wiersze",
+    "story": "Tygodniowa sprzedaż wynosi 10 000 zł. W nowym pliku zamówienie nr 104 za 360 zł pojawia się dwa razy.",
+    "app": "Raport tygodniowy",
+    "name": "10 000 zł",
+    "note": "Przed importem",
+    "extra": "Nowy plik · 2 wiersze"
+  },
+  {
+    "time": "08:05",
+    "type": "problem",
+    "label": "Bez automatyzacji",
+    "title": "Arkusz dodaje 720 zł",
+    "story": "Ola wkleja oba wiersze. Formuła sumuje kwoty bez sprawdzania numerów zamówień.",
+    "app": "Plik zamówień",
+    "name": "Nr 104 · 360 zł",
+    "note": "Nr 104 · 360 zł",
+    "extra": "Suma · 720 zł"
+  },
+  {
+    "time": "08:15",
+    "type": "loss",
+    "label": "Bez automatyzacji",
+    "title": "Raport zawyża sprzedaż o 360 zł",
+    "story": "W arkuszu widać 10 720 zł. Zanim Ola wyśle raport, musi znaleźć przyczynę różnicy.",
+    "app": "Raport wysłany",
+    "name": "10 720 zł",
+    "note": "Nr 104 policzony 2 razy",
+    "extra": "O 360 zł za dużo"
+  },
+  {
+    "time": "08:00",
+    "type": "rewind",
+    "label": "Z automatyzacją STFS",
+    "title": "Ten sam plik przechodzi kontrolę",
+    "story": "Przed dodaniem kwot system porównuje numery zamówień. W obu wierszach znajduje numer 104.",
+    "app": "Import zamówień",
+    "name": "2 wiersze",
+    "note": "Sprawdzanie numerów",
+    "extra": "Punkt wyjścia · 10 000 zł"
+  },
+  {
+    "time": "08:01",
+    "type": "task",
+    "label": "Z automatyzacją STFS",
+    "title": "Jedna kwota trafia do raportu",
+    "story": "System dodaje pierwsze 360 zł. Drugi wiersz odkłada do sprawdzenia i pokazuje Oli oba wpisy.",
+    "app": "Arkusze Google",
+    "name": "Nr 104 · 360 zł",
+    "note": "Dodano raz",
+    "extra": "1 wpis do sprawdzenia"
+  },
+  {
+    "time": "08:04",
+    "type": "check",
+    "label": "Z automatyzacją STFS",
+    "title": "Ola sprawdza zamówienie nr 104",
+    "story": "W sklepie widzi tylko jedną transakcję. Potwierdza duplikat. Oba wiersze zostają w pliku źródłowym.",
+    "app": "Kontrola wpisu",
+    "name": "Nr 104",
+    "note": "Drugi wiersz",
+    "extra": "✓ Duplikat potwierdzony"
+  },
+  {
+    "time": "08:05",
+    "type": "done",
+    "label": "Z automatyzacją STFS",
+    "title": "10 360 zł w raporcie",
+    "story": "Ola może wysłać raport. Sprawdziła jedną wskazaną parę wpisów, a kwota 360 zł trafiła do sumy tylko raz.",
+    "app": "Raport tygodniowy",
+    "name": "10 360 zł",
+    "note": "10 000 zł + 360 zł",
+    "extra": "✓ Nr 104 policzony raz"
+  }
+]
+    </script>
+    <script defer src="/assets/call-demo.js"></script>
+    <p class="scenario-label">Symulacja na fikcyjnych danych. Godziny i wyniki są przykładowe.</p>
+    <section class="comparison-grid" aria-label="Porównanie procesu">
+      <article class="comparison-card"><h2>Bez automatyzacji</h2><ol><li>Kopiujesz wiersze z pliku do arkusza.</li><li>Ujednolicasz daty i sprawdzasz kwoty.</li><li>Porównujesz numery zamówień z wcześniejszymi wpisami.</li></ol></article>
+      <article class="comparison-card comparison-card--automated"><h2>Z automatyzacją STFS</h2><ol><li>System dopasowuje kolumny i porządkuje format dat.</li><li>Sprawdza wymagane pola i porównuje numery zamówień.</li><li>Zapisuje poprawne wiersze, a przy pozostałych wskazuje powód zatrzymania.</li></ol><p class="scenario-summary">Do sprawdzenia dostajesz krótką listę z numerami wierszy i opisem problemu.</p></article>
+    </section>
+    <section class="scenario-detail-grid" aria-label="Warunki i pomiar">
+      <article class="card"><h2>Co ustalamy przed wdrożeniem?</h2><ul class="plain-list"><li>Skąd pobieramy pliki?</li><li>Które kolumny są obowiązkowe?</li><li>Po czym rozpoznać to samo zamówienie?</li></ul></article>
+      <article class="card"><h2>Co może pójść inaczej?</h2><p>Gdy zmieni się układ kolumn, system zatrzymuje import i wskazuje problem. Plik źródłowy pozostaje dostępny do ponownego sprawdzenia.</p></article>
+      <article class="card"><h2>Jak sprawdzić efekt?</h2><p>Zmierz czas przygotowania zestawienia. Policz powtórzenia i wiersze, które nadal wymagają ręcznej poprawy.</p></article>
+      <article class="card"><h2>O czym decyduje zespół?</h2><p>Pracownik rozstrzyga, czy powtórzony numer oznacza korektę, czy duplikat. Uzupełnia też brakujące dane.</p></article>
+    </section>
+    <section class="scenario-cta" aria-label="Kontakt"><p>Co najczęściej poprawiasz w arkuszu? Opisz, skąd pochodzą dane i jak przygotowujesz raport.</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI&scenariusz=arkusze-google#kontakt">Zapytaj o wdrożenie</a></section>
+    <p class="case-back"><a href="/automatyzacje/">← Wróć do katalogu automatyzacji</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

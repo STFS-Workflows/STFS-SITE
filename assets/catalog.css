@@ -1,0 +1,77 @@
+#katalog, #kalkulator { scroll-margin-top: 100px; }
+.catalog-shortcuts, .catalog-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.catalog-shortcuts { column-gap: 28px; }
+.catalog-filters button {
+  padding: 11px 17px;
+  min-height: 44px;
+  border-radius: 30px;
+  border: 1px solid #354047;
+  background: #14181e;
+  color: #d7dfe7;
+  font: 600 14px/1.35 var(--font-body);
+  cursor: pointer;
+}
+.catalog-filters button:hover { border-color: var(--accent); }
+.catalog-filters button[aria-pressed=true] { color: #071411; background: var(--accent); }
+#katalog .catalog-count { font-size: 14px; color: #acb8c2; margin: 20px 0 12px; }
+#katalog [hidden], #kalkulator[hidden] { display: none; }
+#kalkulator {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  padding: clamp(18px,3vw,40px);
+  gap: clamp(20px,4vw,48px);
+  background: linear-gradient(125deg,#181e23,#101419);
+}
+.loss-fields, .loss-result { display: grid; gap: 18px; }
+.loss-fields { margin-top: 24px; }
+.loss-fields label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 132px;
+  gap: 12px;
+  font-size: 15px;
+}
+.loss-fields input {
+  width: 100%;
+  min-width: 0;
+  color: white;
+  font: 700 17px var(--font-display);
+  border: 1px solid #46515a;
+  border-radius: 10px;
+  background: #0c1015;
+  padding: 12px;
+}
+.loss-fields input:invalid { border-color: #ffae87; }
+.loss-fields input:focus, .catalog-filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.loss-result {
+  align-content: center;
+  justify-items: start;
+  padding: clamp(18px,3vw,34px);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top left,#17473f,#101b20 80%);
+  border: 1px solid #35e0c146;
+}
+.loss-result output {
+  font: 700 clamp(32px,4vw,62px)/1.08 var(--font-display);
+  color: var(--accent);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.loss-result > * { min-width: 0; max-width: 100%; }
+#kalkulator .loss-result p { margin: 0; }
+#kalkulator .loss-formula { font-size: 14px; color: #d1e6e2; }
+#kalkulator .button { white-space: normal; text-align: center; height: auto; }
+@media(max-width:800px) {
+  #kalkulator { grid-template-columns: minmax(0,1fr); }
+  .catalog-filters button { padding: 10px 12px; font-size: 13px; }
+}
+@media(max-width:480px) {
+  .loss-fields label { grid-template-columns: 1fr; gap: 6px; }
+  .catalog-shortcuts { gap: 0 18px; }
+}
