@@ -1,59 +1,71 @@
 (() => {
   const line = document.querySelector('.process-line');
-  if (!line || !('requestAnimationFrame' in window)) return;
+  if (!line) return;
+
   const steps = [...line.querySelectorAll('.process-step')];
-  if (!steps.length) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const descriptions = [
-    'Poznajemy Twoje potrzeby i ustalamy wspólny cel.',
-    'Analizujemy sytuację i wybieramy najlepszy kierunek.',
-    'Zmieniamy ustalenia w działającą stronę lub automatyzację.',
-    'Mierzymy efekty i rozwijamy rozwiązanie razem z Tobą.'
-  ];
-  const current = document.createElement('div');
-  current.className = 'process-current';
-  current.setAttribute('aria-hidden', 'true');
-  const indicator = document.createElement('span');
-  indicator.className = 'process-current-dot';
-  const counter = document.createElement('span');
-  counter.className = 'process-current-count';
-  const copy = document.createElement('span');
-  copy.className = 'process-current-copy';
-  current.append(indicator, counter, copy);
-  line.after(current);
-  let scheduled = 0, lastActive = -1;
-  const update = () => {
-    scheduled = 0;
-    if (reduced.matches) {
-      line.classList.remove('process-animated');
-      steps.forEach(step => step.classList.remove('is-active', 'is-complete'));
-      line.style.removeProperty('--process-progress');
-      current.hidden = true;
-      lastActive = -1;
-      return;
-    }
+  if (steps.length < 2) return;
+
+  const nodes = steps.map(step => step.querySelector('.process-node'));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width: 900px)');
+  const rail = document.createElement('span');
+  rail.className = 'process-rail';
+  rail.setAttribute('aria-hidden', 'true');
+  rail.append(document.createElement('span'));
+  line.prepend(rail);
+
+  const finale = document.createElement('span');
+  finale.className = 'process-finale';
+  finale.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 12; index++) {
+    const ray = document.createElement('i');
+    ray.style.setProperty('--ray-angle', (index * 30) + 'deg');
+    finale.append(ray);
+  }
+  nodes.at(-1).append(finale);
+
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const vertical = !desktop.matches;
     const bounds = line.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, (innerHeight * .82 - bounds.top) / (innerHeight * .5 + bounds.height)));
-    const active = Math.min(steps.length - 1, Math.floor(progress * steps.length));
-    line.classList.add('process-animated');
-    current.hidden = false;
-    line.style.setProperty('--process-progress', String(progress));
-    steps.forEach((step, index) => {
-      step.classList.toggle('is-active', index === active);
-      step.classList.toggle('is-complete', index < active);
+    const centers = nodes.map((node, index) => {
+      const step = steps[index];
+      return vertical
+        ? step.offsetTop + node.offsetTop + node.offsetHeight / 2
+        : step.offsetLeft + node.offsetLeft + node.offsetWidth / 2;
     });
-    if (active !== lastActive) {
-      lastActive = active;
-      counter.textContent = `ETAP ${active + 1} / ${steps.length}`;
-      copy.textContent = descriptions[active] || steps[active].querySelector('h3')?.textContent || '';
-      copy.classList.remove('is-changing');
-      void copy.offsetWidth;
-      copy.classList.add('is-changing');
-    }
-  };
-  const schedule = () => { if (!scheduled) scheduled = requestAnimationFrame(update); };
+    const start = centers[0];
+    const length = centers.at(-1) - start;
+    if (length <= 0) return;
+
+    const entry = innerHeight * .86;
+    const travel = vertical ? length + innerHeight * .12 : innerHeight * .47;
+    const progress = Math.max(0, Math.min(1, (entry - bounds.top) / travel));
+    const distance = progress * length;
+    const active = centers.findLastIndex(center => center - start <= distance + 1);
+
+    line.classList.add('process-animated');
+    line.style.setProperty('--process-start', start + 'px');
+    const rise = vertical ? 0 : 54;
+    const railLength = Math.hypot(length, rise);
+    line.style.setProperty('--process-length', railLength + 'px');
+    line.style.setProperty('--process-angle', -Math.atan2(rise, length) + 'rad');
+    line.style.setProperty('--process-distance', (motion.matches ? railLength : progress * railLength) + 'px');
+    if (progress < .85 || motion.matches) line.classList.remove('process-finished');
+    else if (progress >= .998) line.classList.add('process-finished');
+    steps.forEach((step, index) => {
+      step.classList.toggle('is-active', !motion.matches && progress > 0 && index === active);
+      step.classList.toggle('is-complete', !motion.matches && index < active);
+    });
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
-  reduced.addEventListener?.('change', schedule);
+  motion.addEventListener('change', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(line);
   schedule();
 })();

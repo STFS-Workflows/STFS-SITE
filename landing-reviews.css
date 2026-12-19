@@ -14,3 +14,18 @@
 .landing-reviews__link:hover, .landing-reviews__source:hover { text-decoration: underline; }
 .landing-reviews [hidden] { display: none; }
 @media (max-width: 800px) { .landing-reviews__grid { grid-template-columns: 1fr; } }
+
+.landing-reviews__grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 12px;
+}
+.landing-reviews__card { scroll-snap-align: start; }
+.reviews-controls { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.reviews-controls .btn { min-height: 44px; }
+.reviews-controls .btn:disabled { opacity: .36; cursor: default; }
+@media (max-width: 900px) { .landing-reviews__grid { grid-auto-columns: min(82%, 380px); } }

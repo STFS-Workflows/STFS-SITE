@@ -3,33 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Automatyzacje AI i strony internetowe | STFS Katowice</title>
-<meta name="description" content="STFS Katowice tworzy automatyzacje AI i strony internetowe dla firm. Umów bezpłatną konsultację i porozmawiajmy o Twoim projekcie.">
-<meta property="og:title" content="Automatyzacje AI i strony internetowe | STFS Katowice">
-<meta property="og:description" content="STFS Katowice tworzy automatyzacje AI i strony internetowe dla firm. Umów bezpłatną konsultację i porozmawiajmy o Twoim projekcie.">
-<meta property="og:url" content="https://stfs.pl/">
-<meta property="og:type" content="website">
+<title>STFS: AI Studio | Automatyzacje, strony internetowe i marketing dla firm</title>
+<meta name="description" content="STFS to studio AI, które buduje automatyzacje, strony internetowe, wsparcie marketingu i startupy dla firm. Zobacz nasze realizacje i przykłady automatyzacji.">
+<meta property="og:title" content="STFS AI Studio | Automatyzacje i strony internetowe">
 <meta property="og:image" content="https://stfs.pl/logo_stfs.jpg">
-<meta property="og:image:alt" content="Logo STFS AI Studio">
-<meta property="og:locale" content="pl_PL">
-<meta property="og:site_name" content="STFS AI Studio">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "STFS AI STUDIO SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ", "url": "https://stfs.pl/", "logo": "https://stfs.pl/logo_stfs.jpg", "email": "kontakt@stfs.pl", "address": {"@type": "PostalAddress", "streetAddress": "ul. Św. Jana 11 / 4", "postalCode": "40-012", "addressLocality": "Katowice", "addressCountry": "PL"}, "taxID": "6343077933"}</script>
+<meta property="og:url" content="https://stfs.pl/">
 <link rel="canonical" href="https://stfs.pl/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 </noscript>
-<link rel="stylesheet" href="styles.css?v=20261027b">
-<link rel="stylesheet" href="/page-transition.css?v=4"><script src="/page-transition.js"></script>
-<link rel="stylesheet" href="process-journey.css">
-<link rel="stylesheet" href="workflow-demo.css">
-<link rel="stylesheet" href="landing-reviews.css">
-</head>
-<body>
+<link rel="stylesheet" href="studio.css?v=20261214-4">
+<link rel="stylesheet" href="/coverflow.css"><link rel="stylesheet" href="/portfolio-gallery.css"><script src="/portfolio.js?v=23" defer></script><noscript><style>.reveal{opacity:1;transform:none}.slider-nav,.chat-widget{display:none!important}</style></noscript></head>
+<body><a class="skip-link" href="#top">Pomiń nawigację</a>
 
 <canvas id="grain"></canvas>
 <div class="bg-grid" aria-hidden="true"></div>
@@ -41,61 +30,54 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-word">STFS</span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Nawigacja główna">
       <a href="#onas">O nas</a>
       <a href="#uslugi">Usługi</a>
-      <a href="/projekty">Projekty</a>
-      <a href="#opinie">Opinie</a>
-      <a href="#jak-to-dziala">Jak to działa</a>
-      <a href="#wspolpraca">Współpraca</a>
-      <a href="#konsultacja">Konsultacja</a>
+      <a href="/automatyzacje/">Automatyzacje</a>
+      <a href="#wspolpraca">Współpraca</a><a href="#realizacje">Realizacje</a>
+      
     </nav>
-    <a href="#konsultacja" class="btn btn-primary btn-nav">Umów konsultację</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu" aria-expanded="false">
+    <a href="#kontakt" class="btn btn-primary btn-nav">Kontakt</a>
+    <button class="nav-toggle" id="navToggle" aria-controls="navMobile" aria-label="Otwórz menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav class="nav-mobile" id="navMobile">
+  <nav aria-label="Nawigacja mobilna" class="nav-mobile" id="navMobile" hidden>
     <a href="#onas">O nas</a>
     <a href="#uslugi">Usługi</a>
-    <a href="/projekty">Projekty</a>
-    <a href="#opinie">Opinie</a>
-    <a href="#jak-to-dziala">Jak to działa</a>
-    <a href="#wspolpraca">Współpraca</a>
-    <a href="#konsultacja">Konsultacja</a>
-    <a href="#konsultacja" class="btn btn-primary">Umów konsultację</a>
+    <a href="/automatyzacje/">Automatyzacje</a>
+    <a href="#wspolpraca">Współpraca</a><a href="#realizacje">Realizacje</a>
+    
+    <a href="#kontakt" class="btn btn-primary">Kontakt</a>
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero">
-    <canvas id="network" class="hero-canvas" aria-hidden="true"></canvas>
+    <canvas id="network" aria-hidden="true" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">AI STUDIO DLA BIZNESU</span>
-        <h1 class="hero-title">Automatyzacje AI i strony internetowe, które pracują dla Twojej firmy.</h1>
-        <p class="hero-sub">STFS łączy automatyzacje AI, nowoczesne strony internetowe i wsparcie marketingu, żeby Twój zespół skalował się bez dokładania rąk do pracy.</p>
+        <h1 class="hero-title">Sztuczna inteligencja, która realnie pracuje na wynik Twojej firmy.</h1>
+        <p class="hero-sub">Budujemy strony internetowe i automatyzujemy obsługę klientów. Zobacz, jak zespół może szybciej reagować na telefony, wiadomości i opinie.</p>
         <div class="hero-cta">
-          <a href="#konsultacja" class="btn btn-primary btn-lg">Umów darmową konsultację</a>
-          <a href="#uslugi" class="btn btn-ghost btn-lg">Zobacz usługi</a>
+          <a href="#kontakt" class="btn btn-primary btn-lg">Opisz swój projekt</a>
+          <a href="/automatyzacje/" class="btn btn-ghost btn-lg">Zobacz automatyzacje</a>
         </div>
-        <div class="hero-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          Wolne terminy konsultacji w tym tygodniu
-        </div>
+        
       </div>
 
       <div class="hero-demo reveal">
         <div class="terminal">
           <div class="terminal-head">
             <span class="term-dot term-dot-r"></span><span class="term-dot term-dot-y"></span><span class="term-dot term-dot-g"></span>
-            <span class="terminal-title"><svg class="icon" viewBox="0 0 256 256"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg> Asystent STFS: na żywo</span>
+            <span class="terminal-title"><svg class="icon" viewBox="0 0 256 256"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg> stfs-ai-agent: demo</span>
           </div>
-          <div class="terminal-body" id="termBody" aria-live="polite"></div>
+          <div class="terminal-body" tabindex="0" role="region" aria-label="Przykładowa rozmowa o obsłudze połączeń" id="termBody" aria-live="off"></div>
         </div>
-        <div class="floating-badge floating-badge-1"><svg class="icon" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg> Agent AI 24/7 online</div>
+        <div class="floating-badge floating-badge-1"><svg class="icon" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg> Asystent AI · przykład</div>
       </div>
     </div>
   </section>
@@ -114,15 +96,24 @@
         <p class="about-text reveal">Pracujemy zarówno ze startupami budującymi pierwszy produkt, jak i z firmami, które chcą przenieść swoje procesy na AI bez ryzyka i chaosu wdrożeniowego, z pełną odpowiedzialnością za efekt na każdym etapie.</p>
       </div>
       <div class="about-visual reveal" aria-hidden="true">
-        <div class="ai-core">
-          <span class="ai-ring ai-ring-1"></span>
-          <span class="ai-ring ai-ring-2"></span>
-          <span class="ai-ring ai-ring-3"></span>
-          <span class="ai-core-logo" aria-hidden="true"></span>
-          <span class="ai-tag ai-tag-1">AI</span>
-          <span class="ai-tag ai-tag-2">WEB</span>
-          <span class="ai-tag ai-tag-3">GROWTH</span>
-        </div>
+        <svg class="business-bridge" viewBox="0 0 520 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bridge-light"><stop stop-color="#7c95ae"/><stop offset="1" stop-color="#35e0c1"/></linearGradient>
+            <pattern id="bridge-windows" width="12" height="14" patternUnits="userSpaceOnUse"><rect width="5" height="7" fill="#6ba4ac" opacity=".55"/></pattern>
+          </defs>
+          <path d="M10 203V133H38V95H68V159H95V203ZM422 203V140H447V105H478V154H510V203Z" fill="url(#bridge-windows)"/>
+          <g stroke="url(#bridge-light)" stroke-linejoin="round">
+            <path d="M10 203H510M10 211H510" stroke-width="4"/>
+            <path d="M12 202Q87 162 133 50Q260 237 387 50Q433 162 508 202" stroke-width="3"/>
+            <path d="M82 141V201M105 107V201M158 83V201M183 109V201M208 128V201M234 140V201M260 144V201M286 140V201M312 128V201M337 109V201M362 83V201M415 107V201M438 141V201" stroke-width="1.6"/>
+            <path d="M123 245L129 43H137L143 245ZM377 245L383 43H391L397 245Z" fill="#13252a" stroke-width="3"/>
+            <path d="M110 245H156M364 245H410" stroke-width="8"/>
+            <path d="M20 253H500M81 264H183M335 264H444M120 275H158M367 275H402" opacity=".45" stroke-width="2"/>
+          </g>
+          <g fill="#eafffb"><circle cx="133" cy="38" r="4"/><circle cx="387" cy="38" r="4"/></g>
+          <path class="bridge-traffic" d="M14 195H505" stroke="#55ffdf" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 112"/>
+          <g fill="#eaf9fa" font-size="16" font-weight="600"><text x="12" y="234">Twoja firma</text><text x="508" y="234" text-anchor="end">AI</text></g>
+        </svg>
       </div>
     </div>
   </section>
@@ -131,65 +122,38 @@
   <section class="services" id="uslugi">
     <div class="section-inner">
       <span class="eyebrow reveal">USŁUGI</span>
-      <h2 class="section-title reveal">Automatyzacje AI i strony internetowe dla firm.</h2>
+      <h2 class="section-title reveal">Pomysły dla Twojej firmy.</h2>
       <div class="services-grid services-grid--6">
         <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></svg></div>
-          <h3>Marketing z AI</h3>
-          <p>Tworzymy materiały marketingowe gotowe do publikacji: wideo reklamowe i grafiki dopasowane pod Twoją markę, bez tygodni czekania na agencję i bez stawek agencyjnych.</p>
-          <ul class="service-list">
-            <li>Generowanie wideo marketingowego</li>
-            <li>Generowanie grafik reklamowych</li>
-          </ul>
-        </article>
+          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></svg></div><h3>Materiały marketingowe</h3>
+          <p>Przygotowujemy materiały do kampanii w stylu Twojej marki.</p>
+          <ul class="service-list"><li>Krótkie filmy do social mediów</li><li>Grafiki w formatach reklamowych</li></ul>
+          <a class="idea-link" aria-label="Opisz projekt – Materiały marketingowe" href="/?temat=Inny%20projekt#kontakt">Opisz projekt ↗</a></article>
         <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></div>
-          <h3>Strony internetowe</h3>
-          <p>Budujemy strony od podstaw, dopasowane pod Twoją markę i cel: sprzedaż, generowanie leadów albo prezentację oferty. Każda strona może mieć wbudowanego chatbota AI, który odpowiada klientom, zanim Ty zdążysz otworzyć skrzynkę.</p>
-          <ul class="service-list">
-            <li>Strona budowana od zera, pod Twój cel</li>
-            <li>Chatbot AI wbudowany w stronę</li>
-          </ul>
-        </article>
+          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></div><h3>Strony internetowe</h3>
+          <p>Projektujemy strony, które prowadzą od pierwszego pytania do kontaktu z firmą.</p>
+          <ul class="service-list"><li>Oferta i przykłady realizacji</li><li>Układ na telefon i komputer</li></ul>
+          <a class="idea-link" aria-label="Zobacz ofertę – Strony internetowe" href="/strony-internetowe.html">Zobacz ofertę ↗</a></article>
         <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></div>
-          <h3>Automatyzacja skrzynki Gmail</h3>
-          <p>Przejmujemy powtarzalną komunikację mailową, żeby nikt u Ciebie nie tracił godzin na pisanie tego samego po raz setny.</p>
-          <ul class="service-list">
-            <li>Automatyczne odpisywanie na wiadomości</li>
-            <li>Przypomnienia dla potencjalnych i obecnych klientów</li>
-            <li>Generowanie wiadomości powitalnych</li>
-            <li>Automatyczne przypomnienia</li>
-          </ul>
-        </article>
+          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></div><h3>Zapytania w Gmailu</h3>
+          <p>Wiadomość klienta trafia do osoby odpowiedzialnej za przygotowanie oferty.</p>
+          <ul class="service-list"><li>Szkic odpowiedzi do akceptacji</li><li>Przypomnienie o otwartej sprawie</li></ul>
+          <a class="idea-link" aria-label="Zobacz przykład – Zapytania w Gmailu" href="/automatyzacje/zapytania-z-gmaila/">Zobacz przykład ↗</a></article>
         <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg></div>
-          <h3>System rezerwacji</h3>
-          <p>Klienci umawiają się sami, dostają przypomnienia i łączą się na wideorozmowę, bez ani jednego telefonu z Twojej strony.</p>
-          <ul class="service-list">
-            <li>Rezerwacje online z automatycznymi przypomnieniami</li>
-            <li>Integracja z wideorozmowami</li>
-          </ul>
-        </article>
+<div class="service-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5C11 22 2 13 3 3ZM14 3l7 7m0-7-7 7"/></svg></div><h3>Nieodebrany telefon</h3>
+          <p>Kiedy nie możesz odebrać, numer klienta trafia na wspólną listę.</p>
+          <ul class="service-list"><li>Zadanie dla konkretnej osoby</li><li>Historia prób kontaktu</li></ul>
+          <a class="idea-link" aria-label="Zobacz przykład – Nieodebrany telefon" href="/automatyzacje/nieodebrany-telefon/">Zobacz przykład ↗</a></article>
         <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></svg></div>
-          <h3>Monitoring opinii i reputacji</h3>
-          <p>Dla sieci sklepów i firm z wieloma lokalizacjami: pilnujemy opinii klientów za Ciebie i reagujemy, zanim problem urośnie. System wykrywa nowe opinie (pozytywne i negatywne), wysyła Ci alert i przygotowuje gotową odpowiedź, którą zatwierdzasz jednym kliknięciem, zanim trafi do klienta.</p>
-          <ul class="service-list">
-            <li>Wykrywanie nowych opinii w czasie rzeczywistym</li>
-            <li>Alerty o opiniach pozytywnych i negatywnych</li>
-            <li>Gotowa odpowiedź AI do akceptacji przed publikacją</li>
-            <li>Pełna kontrola nad treścią: nic nie wychodzi bez Twojej zgody</li>
-          </ul>
-        </article>
+          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></svg></div><h3>Opinie klientów</h3>
+          <p>Zespół dostaje powiadomienie o nowej opinii i propozycję odpowiedzi.</p>
+          <ul class="service-list"><li>Alert dla właściwego oddziału</li><li>Publikacja po zatwierdzeniu</li></ul>
+          <a class="idea-link" aria-label="Zobacz przykład – Opinie klientów" href="/automatyzacje/opinie-klientow/">Zobacz przykład ↗</a></article>
         <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg></div>
-          <h3>Automatyzacja arkuszy Google</h3>
-          <p>Automatyzujemy pracę w arkuszach pod Twój konkretny proces, żeby nikt nie klikał tego ręcznie co tydzień.</p>
-          <ul class="service-list">
-            <li>Automatyzacja dopasowana do procesu w arkuszach</li>
-          </ul>
-        </article>
+          <div class="service-icon"><svg class="icon" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg></div><h3>Arkusze Google</h3>
+          <p>Dane z różnych formularzy trafiają do jednego arkusza w ustalonym formacie.</p>
+          <ul class="service-list"><li>Wykrywanie duplikatów</li><li>Lista braków do sprawdzenia</li></ul>
+          <a class="idea-link" aria-label="Zobacz przykład – Arkusze Google" href="/automatyzacje/arkusze-google/">Zobacz przykład ↗</a></article>
       </div>
       <nav class="slider-nav" data-slider-nav="uslugi" aria-label="Nawigacja usług">
         <button type="button" class="slider-arrow slider-arrow--prev" data-dir="-1" aria-label="Poprzednia usługa">
@@ -203,60 +167,14 @@
     </div>
   </section>
 
-  <!-- WORKFLOW DEMO -->
   <section class="workflow" id="jak-to-dziala">
     <div class="section-inner">
-      <span class="eyebrow reveal">INTERAKTYWNE DEMO</span>
-      <h2 class="section-title reveal">Zobacz automatyzację w akcji.</h2>
-      <p class="workflow-demo-intro">Od nowej opinii do odpowiedzi, z Twoją decyzją po drodze.</p>
-      <div class="workflow-demo" data-workflow-demo aria-label="Demonstracja automatyzacji odpowiedzi na opinie">
-        <div class="workflow-demo__top">
-          <div><span class="workflow-demo__live"><span aria-hidden="true"></span> SYMULACJA</span><p>Przykład demonstracyjny · żadna odpowiedź nie jest publikowana w Google</p></div>
-          <div class="workflow-demo__controls">
-            <button type="button" data-demo-toggle aria-label="Wstrzymaj animację">Wstrzymaj <span aria-hidden="true">Ⅱ</span></button>
-            <button type="button" data-demo-replay>Odtwórz ponownie <span aria-hidden="true">↻</span></button>
-          </div>
+      <div class="automation-invite reveal">
+        <div>
+          <h2 class="section-title">Katalog automatyzacji</h2>
+          <p>Od nieodebranego telefonu po raport sprzedaży. Wybierz historię i porównaj, jak Twój zespół może obsłużyć tę samą sprawę z automatyzacją i bez niej.</p>
         </div>
-        <div class="workflow-demo__body">
-          <ol class="workflow-demo__steps" aria-label="Etapy demonstracji">
-            <li><button type="button" data-demo-step="0" aria-current="step"><span>1</span><span>Nowa opinia<small>Powiadomienie</small></span><b aria-hidden="true">↗</b></button></li>
-            <li><button type="button" data-demo-step="1"><span>2</span><span>Analiza AI<small>Rozpoznanie kontekstu</small></span><b aria-hidden="true">↗</b></button></li>
-            <li><button type="button" data-demo-step="2"><span>3</span><span>Szkic odpowiedzi<small>Propozycja od AI</small></span><b aria-hidden="true">↗</b></button></li>
-            <li><button type="button" data-demo-step="3"><span>4</span><span>Twoja akceptacja<small>Decyzja człowieka</small></span><b aria-hidden="true">↗</b></button></li>
-            <li><button type="button" data-demo-step="4"><span>5</span><span>Publikacja<small>Efekt symulacji</small></span><b aria-hidden="true">↗</b></button></li>
-          </ol>
-          <div class="workflow-demo__screen">
-            <div class="workflow-demo__screen-head"><span><i aria-hidden="true"></i> PODGLĄD PROCESU</span><span data-demo-count>1 / 5</span></div>
-            <div class="workflow-demo__panels" aria-live="polite" aria-atomic="true">
-              <article class="workflow-demo__panel" data-demo-panel>
-                <span class="workflow-demo__tag">1 / POWIADOMIENIE</span><h3>Nowa opinia czeka na odpowiedź.</h3>
-                <p class="workflow-demo__description">Automatyzacja wykrywa nową opinię i rozpoczyna pracę.</p>
-                <div class="workflow-demo__card"><div class="workflow-demo__card-head"><span class="workflow-demo__avatar">★</span><span><strong>Opinia demonstracyjna</strong><small>Przykładowa treść</small></span><span class="workflow-demo__stars" aria-label="5 z 5 gwiazdek">★★★★★</span></div><p>„Dziękuję za miłą obsługę i sprawną pomoc!”</p></div>
-              </article>
-              <article class="workflow-demo__panel demo-panel--analyse" data-demo-panel hidden>
-                <span class="workflow-demo__tag">2 / ANALIZA AI</span><h3>Najpierw zrozumieć kontekst.</h3>
-                <p class="workflow-demo__description">AI analizuje treść demonstracyjnej opinii i rozpoznaje jej wydźwięk.</p>
-                <div class="workflow-demo__card"><div class="workflow-demo__card-label">ANALIZA OPINII <span class="analysis-status"><span class="analysis-indicator">Analizuję...</span><span class="analysis-done">Gotowe ✓</span></span></div><div class="workflow-demo__analysis"><span>Sentyment <strong>Pozytywny ↗</strong></span><span>Temat <strong>Obsługa i pomoc</strong></span><span>Ton odpowiedzi <strong>Życzliwy</strong></span></div></div>
-              </article>
-              <article class="workflow-demo__panel demo-panel--draft" data-demo-panel hidden>
-                <span class="workflow-demo__tag">3 / SZKIC ODPOWIEDZI</span><h3>Odpowiedź nabiera kształtu.</h3>
-                <p class="workflow-demo__description">Na podstawie kontekstu AI przygotowuje propozycję odpowiedzi.</p>
-                <div class="workflow-demo__card"><div class="workflow-demo__card-label">SZKIC DEMONSTRACYJNY <span>✳ AI</span></div><p>„Dziękujemy za miłe słowa! Cieszymy się, że mogliśmy sprawnie pomóc. Do zobaczenia!”</p><span class="workflow-demo__pill">Gotowe do sprawdzenia</span></div>
-              </article>
-              <article class="workflow-demo__panel" data-demo-panel hidden>
-                <span class="workflow-demo__tag">4 / DECYZJA CZŁOWIEKA</span><h3>Ostatnie słowo należy do Ciebie.</h3>
-                <p class="workflow-demo__description">W rzeczywistym procesie możesz sprawdzić, edytować i zatwierdzić odpowiedź. W demo akceptacja jest symulowana automatycznie.</p>
-                <div class="workflow-demo__card"><div class="workflow-demo__card-label">ODPOWIEDŹ DO AKCEPTACJI <span>◉</span></div><p>„Dziękujemy za miłe słowa! Cieszymy się, że mogliśmy sprawnie pomóc. Do zobaczenia!”</p><span class="workflow-demo__approval">✓ &nbsp; Symulacja akceptacji</span></div>
-              </article>
-              <article class="workflow-demo__panel" data-demo-panel hidden>
-                <span class="workflow-demo__tag">5 / PUBLIKACJA</span><h3>Gotowe. W tej symulacji.</h3>
-                <p class="workflow-demo__description">Po akceptacji odpowiedź może zostać opublikowana w rzeczywistym procesie.</p>
-                <div class="workflow-demo__card workflow-demo__success"><span class="workflow-demo__check" aria-hidden="true">✓</span><div><strong>Przykładowy proces zakończony</strong><p>To tylko demonstracja. Nic nie zostało opublikowane w Google.</p></div></div>
-              </article>
-            </div>
-            <div class="workflow-demo__footer"><span>OD OPINII DO ODPOWIEDZI</span><span data-demo-progress>ETAP 1 / 5</span></div>
-          </div>
-        </div>
+        <a class="btn btn-primary" href="/automatyzacje/">Zobacz cały katalog <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -265,12 +183,12 @@
   <section class="collab" id="wspolpraca">
     <div class="section-inner">
       <span class="eyebrow reveal">WSPÓŁPRACA</span>
-      <h2 class="section-title reveal">Jak wygląda współpraca z nami.</h2>
+      <h2 class="section-title reveal">Jak wygląda współpraca z nami?</h2>
       <div class="process-line">
         <div class="process-step reveal">
           <span class="process-node">1</span>
-          <h3>Konsultacja</h3>
-          <p>Darmowa rozmowa trwająca 30 minut, podczas której ustalamy cele i zakres współpracy.</p>
+          <h3>Rozpoznanie potrzeb</h3>
+          <p>Darmowa, 30-minutowa rozmowa, w której ustalamy cele i zakres współpracy.</p>
         </div>
         <div class="process-step reveal">
           <span class="process-node">2</span>
@@ -289,71 +207,55 @@
         </div>
       </div>
 
-      <div class="collab-models">
-        <article class="collab-card reveal">
-          <span class="collab-tag">Najlepsze dla jednego celu</span>
-          <h3>Projekt jednorazowy</h3>
-          <p>Konkretny zakres, jeden cel: nowa strona, wdrożenie automatyzacji lub kampania startowa. Wycena stała, ustalona po konsultacji.</p>
-        </article>
-        <article class="collab-card collab-card--accent reveal">
-          <span class="collab-tag">Dla stałego rozwoju</span>
-          <h3>Stała opieka</h3>
-          <p>Comiesięczne wsparcie rozwoju: nowe automatyzacje, optymalizacje strony i bieżące wsparcie marketingu w jednym abonamencie.</p>
-        </article>
-        <article class="collab-card reveal">
-          <span class="collab-tag">Dla firm skalujących się</span>
-          <h3>Partnerstwo wzrostowe</h3>
-          <p>Dla startupów i firm budujących nowe produkty z AI: długoterminowa współpraca z elastycznym zakresem prac.</p>
-        </article>
-      </div>
-      <nav class="slider-nav" data-slider-nav="wspolpraca" aria-label="Nawigacja modeli współpracy">
-        <button type="button" class="slider-arrow slider-arrow--prev" data-dir="-1" aria-label="Poprzedni model współpracy">
-          <svg class="icon" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>
-        </button>
-        <div class="slider-dots" data-slider-dots="wspolpraca"></div>
-        <button type="button" class="slider-arrow slider-arrow--next" data-dir="1" aria-label="Następny model współpracy">
-          <svg class="icon" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
-        </button>
-      </nav>
-    </div>
-  </section>
-
-  <!-- OPINIE -->
-  <section class="landing-reviews" id="opinie" aria-labelledby="landing-reviews-title">
-    <div class="section-inner">
-      <span class="eyebrow">OPINIE</span>
-      <h2 class="section-title" id="landing-reviews-title">Co mówią nasi klienci.</h2>
-      <p class="landing-reviews__intro">Opinie z profilu Google.</p>
-      <p class="landing-reviews__demo" data-reviews-demo role="note" hidden>Podgląd demonstracyjny: opinie pochodzą z przykładowej wizytówki i nie dotyczą STFS AI STUDIO.</p>
-      <p class="landing-reviews__status" data-reviews-status role="status" aria-live="polite">Opinie klientów pojawią się tutaj wkrótce.</p>
-      <div class="landing-reviews__grid" data-reviews-grid aria-busy="true"></div>
-      <a class="landing-reviews__source" data-reviews-source hidden target="_blank" rel="noopener noreferrer">Zobacz profil w Google ↗</a>
-    </div>
-  </section>
-
-  <!-- KONSULTACJA / BOOKING -->
-  <section class="booking" id="konsultacja">
-    <div class="cta-glow" aria-hidden="true"></div>
-    <div class="section-inner booking-inner">
-      <div class="booking-copy reveal">
-        <span class="eyebrow">DARMOWA KONSULTACJA</span>
-        <h2>Umów darmową konsultację trwającą 30 minut.</h2>
-        <p>Porozmawiajmy o Twoim projekcie, bez zobowiązań i bez sprzedażowego tonu. Wychodzimy z konkretnym planem działania.</p>
-        <ul class="booking-includes">
-          <li><svg class="icon" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg> Analiza obecnej strony, procesów lub kampanii</li>
-          <li><svg class="icon" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg> Konkretne rekomendacje, nawet jeśli nie zaczniemy współpracy</li>
-          <li><svg class="icon" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg> Wstępna wycena i realny harmonogram</li>
-        </ul>
-        <a class="cta-email" href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a>
-      </div>
-
-      <div class="booking-card booking-card--cal reveal">
-        <div id="cal-inline" class="cal-inline"></div>
+      <!-- Po otrzymaniu filmu zastąp planszę elementem video z controls, playsinline i preload="none". -->
+      <div class="collab-film reveal">
+        <span class="collab-film-mark" aria-hidden="true">STFS</span>
+        <p>Od pierwszej rozmowy<br>do wdrożenia</p>
+        <span class="collab-film-status">Nagranie w przygotowaniu</span>
       </div>
     </div>
   </section>
 
-</main>
+  
+  <section class="landing-coverflow" id="realizacje" aria-label="Wybrane projekty"><div class="section-inner">
+<section class="coverflow" aria-label="Projekty w galerii"><div class="coverflow-header"><p>NASZE REALIZACJE <span> / PRZEWIŃ, ABY ODKRYĆ</span></p><div class="coverflow-controls" id="coverflowControls"><button type="button" id="coverPrev" aria-label="Poprzedni projekt">←</button><span id="coverPosition" aria-live="polite"></span><button type="button" id="coverNext" aria-label="Następny projekt">→</button></div></div><div class="project-grid" aria-label="Lista projektów" id="projectGrid" tabindex="0">
+<a class="project-card" href="/projekt.html?slug=jan-borsa"><div class="cover-surface"><div class="project-art jan-borsa"><span class="project-browser" aria-hidden="true"><span class="project-browser-bar">Jan Borsa</span><img src="/assets/project-jan-borsa-desktop.jpg" alt="" width="1280" height="900" loading="lazy" decoding="async"></span><span class="project-phone" aria-hidden="true"><span class="phone-buttons"></span><img src="/assets/project-jan-borsa-mobile.jpg" alt="" width="390" height="780" loading="lazy" decoding="async"></span></div><div class="project-meta"><div><h2>Jan Borsa</h2><p>Strona doradcy ubezpieczeniowego z ofertą dla firm i rodzin, materiałami wideo oraz prostą ścieżką do kontaktu.</p></div><span class="open-arrow" aria-hidden="true">↗</span></div></div></a>
+<a class="project-card" href="/projekt.html?slug=fitbond"><div class="cover-surface"><div class="project-art fitbond"><span class="project-browser" aria-hidden="true"><span class="project-browser-bar">FITBOND</span><img src="/assets/project-fitbond-desktop.jpg" alt="" width="1280" height="900" loading="lazy" decoding="async"></span><span class="project-phone" aria-hidden="true"><span class="phone-buttons"></span><img src="/assets/project-fitbond-mobile.jpg" alt="" width="390" height="780" loading="lazy" decoding="async"></span></div><div class="project-meta"><div><h2>FITBOND</h2><p>Strona produktu, który łączy trenerów i klientów wokół planów, treningów zapisywanych na bieżąco i wspólnej historii postępów.</p></div><span class="open-arrow" aria-hidden="true">↗</span></div></div></a>
+</div><p class="coverflow-hint">Przeciągnij lub przewiń, by zmienić projekt <span aria-hidden="true">↔</span> · Kliknij, by otworzyć</p></section><p id="emptyProjects" hidden>Nie znaleziono projektu. Spróbuj innej nazwy.</p>
+
+</div></section>
+
+<section class="contact-section" id="kontakt" aria-labelledby="contact-title">
+      <span class="contact-anchor" id="konsultacja" aria-hidden="true"></span>
+      <div class="section-inner contact-layout">
+        <div class="contact-copy"><p class="eyebrow">Kontakt</p><h2 id="contact-title">Co chcesz usprawnić w swojej firmie?</h2><p>Opisz obecną sytuację i efekt, na którym Ci zależy. Odpowiemy, jakie informacje pomogą ustalić zakres.</p></div>
+        <div class="contact-panel">
+          <h3>Opisz swój projekt</h3>
+          <p>Wystarczy krótki opis. Nie musisz znać nazw narzędzi ani gotowego rozwiązania.</p>
+          <form id="projectInquiry" class="project-inquiry" method="post" action="https://n8n.stfs.pl/webhook/stfs-kontakt">
+            <label for="inquiryName">Imię i nazwisko (opcjonalnie)</label>
+            <input id="inquiryName" name="name" type="text" maxlength="100" autocomplete="name">
+            <label for="inquiryEmail">E-mail</label>
+            <input id="inquiryEmail" name="email" type="email" required maxlength="254" autocomplete="email">
+            <label for="inquiryTopic">Temat</label>
+            <select id="inquiryTopic" name="topic" required>
+              <option value="">Wybierz temat</option>
+              <option value="Strona internetowa">Strona internetowa</option>
+              <option value="Automatyzacja AI">Automatyzacja AI</option>
+              <option value="Inny projekt">Inny projekt</option>
+            </select>
+            <label for="inquiryDescription">Krótki opis</label>
+            <textarea id="inquiryDescription" name="description" rows="4" minlength="10" maxlength="2000" required placeholder="Np. nie wiemy, kto ma oddzwonić do klienta."></textarea>
+            <div class="honeypot" hidden><label for="website">Strona internetowa</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-primary" type="submit">Wyślij zapytanie</button>
+            <p class="form-help">Dane wykorzystamy, aby odpowiedzieć na to zapytanie. <a href="/polityka-prywatnosci">Zasady przetwarzania danych</a>.</p>
+            <p id="inquiryStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+          </form>
+          <div class="email-actions"><a href="mailto:kontakt@stfs.pl">kontakt@stfs.pl</a><button type="button" class="copy-email" data-copy-email>Skopiuj adres</button><span data-copy-status class="form-help" role="status" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
 <footer class="footer">
   <div class="section-inner footer-inner">
@@ -362,11 +264,9 @@
         <span class="footer-heading">Nawigacja</span>
         <a href="#onas">O nas</a>
         <a href="#uslugi">Usługi</a>
-        <a href="/projekty">Projekty stron internetowych</a>
-        <a href="#jak-to-dziala">Jak to działa</a>
-        <a href="#wspolpraca">Współpraca</a>
-        <a href="#opinie">Opinie</a>
-        <a href="#konsultacja">Konsultacja</a>
+        <a href="/automatyzacje/">Automatyzacje</a>
+        <a href="#wspolpraca">Współpraca</a><a href="#realizacje">Realizacje</a>
+        
       </div>
       <div class="footer-col">
         <span class="footer-heading">Kontakt</span>
@@ -382,116 +282,21 @@
     </div>
   </div>
   <div class="section-inner footer-bottom">
-    <span>© 2026 STFS · <a href="polityka-prywatnosci">Polityka prywatności</a> · <a href="regulamin">Regulamin</a></span>
+    <span>© 2026 STFS AI Studio Sp. z o.o. · Katowice</span>
   </div>
 </footer>
 
-<!-- CHAT WIDGET -->
 <div class="chat-widget" id="chatWidget">
-  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asystent AI STFS" aria-hidden="true">
-    <div class="chat-head">
-      <span class="chat-head-avatar" aria-hidden="true"></span>
-      <div class="chat-head-text">
-        <span class="chat-head-title">Asystent STFS</span>
-        <span class="chat-head-status"><span class="status-dot" aria-hidden="true"></span> Online 24/7</span>
-      </div>
-      <button type="button" class="chat-close" id="chatClose" aria-label="Zamknij czat"><svg class="icon" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+      <section class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+        <div class="chat-head"><div><span class="chat-head-title" id="chatTitle">Asystent STFS</span><span class="chat-head-status">Zadaj pytanie o projekt</span></div><button type="button" class="chat-close" id="chatClose" aria-label="Zamknij czat">×</button></div>
+        <div class="chat-body" id="chatBody" tabindex="0" role="log" aria-label="Wiadomości czatu" aria-live="polite" aria-relevant="additions text"><div class="chat-msg ai">Cześć. Mogę pomóc opisać zakres projektu. Możesz też napisać na kontakt@stfs.pl.</div></div>
+        <p class="chat-status" id="chatStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <form class="chat-input-row" id="chatForm"><label class="visually-hidden" for="chatInput">Wiadomość do asystenta</label><input type="text" id="chatInput" placeholder="Napisz wiadomość…" autocomplete="off" maxlength="500" required><button type="submit" class="chat-send" aria-label="Wyślij wiadomość">↑</button></form>
+        <p class="chat-contact">Możesz również <a href="mailto:kontakt@stfs.pl">napisać e-mail</a>.</p>
+      </section>
+      <button type="button" class="chat-toggle" id="chatToggle" aria-controls="chatPanel" aria-expanded="false" aria-label="Otwórz czat z asystentem STFS"><span aria-hidden="true">✉</span><span class="chat-toggle-label">Zapytaj asystenta</span></button>
     </div>
-    <div class="chat-body" id="chatBody">
-      <div class="chat-msg ai">Cześć! Jestem asystentem AI STFS. Zapytaj mnie o nasze usługi, proces współpracy albo umówienie darmowej konsultacji.</div>
-    </div>
-    <form class="chat-input-row" id="chatForm">
-      <input type="text" id="chatInput" placeholder="Napisz wiadomość…" autocomplete="off" maxlength="500" required>
-      <button type="submit" class="chat-send" aria-label="Wyślij"><svg class="icon" viewBox="0 0 256 256"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></button>
-    </form>
-  </div>
-  <button type="button" class="chat-toggle" id="chatToggle" aria-label="Otwórz czat z asystentem AI">
-    <svg class="icon" id="chatToggleIconOpen" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></svg>
-    <svg class="icon" id="chatToggleIconClose" style="display:none" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
-  </button>
-</div>
-
-<script src="script.js?v=20261027b" defer></script>
-<script src="process-journey.js" defer></script>
-<script src="workflow-demo.js" defer></script>
-<script src="landing-reviews.js" defer></script>
-<script>
-  function loadCalEmbed() {
-    (function (C, A, L) {
-      let p = function (a, ar) { a.q.push(ar); };
-      let d = C.document;
-      C.Cal = C.Cal || function () {
-        let cal = C.Cal;
-        let ar = arguments;
-        if (!cal.loaded) {
-          cal.ns = {};
-          cal.q = cal.q || [];
-          d.head.appendChild(d.createElement('script')).src = A;
-          cal.loaded = true;
-        }
-        if (ar[0] === L) {
-          const api = function () { p(api, arguments); };
-          const namespace = ar[1];
-          api.q = api.q || [];
-          if (typeof namespace === 'string') {
-            cal.ns[namespace] = cal.ns[namespace] || api;
-            p(cal.ns[namespace], ar);
-            p(cal, ['initNamespace', namespace]);
-          } else p(cal, ar);
-          return;
-        }
-        p(cal, ar);
-      };
-    })(window, 'https://app.cal.com/embed/embed.js', 'init');
-
-    Cal('init', '30min', { origin: 'https://cal.com' });
-
-    const isMobileEmbed = window.matchMedia('(max-width: 899px)').matches;
-
-    Cal.ns['30min']('inline', {
-      elementOrSelector: '#cal-inline',
-      calLink: 'kamil-piechota-se8qxt/30min',
-      config: {
-        layout: 'month_view',
-        theme: 'dark',
-        useSlotsViewOnSmallScreen: 'true',
-      },
-    });
-
-    Cal.ns['30min']('ui', {
-      theme: 'dark',
-      cssVarsPerTheme: {
-        dark: { 'cal-brand': '#35e0c1' },
-        light: { 'cal-brand': '#35e0c1' },
-      },
-      hideEventTypeDetails: isMobileEmbed,
-      layout: 'month_view',
-    });
-  }
-
-  // Cal.com's embed script costs ~1.6s of CPU time on a throttled mobile
-  // device. The booking panel sits at the bottom of the page, so most of
-  // that cost was being paid on every page load even for visitors who
-  // never scroll that far. Load it only once the section is about to
-  // enter the viewport.
-  (function () {
-    const section = document.getElementById('konsultacja');
-    if (!section) return;
-    if (!('IntersectionObserver' in window)) {
-      loadCalEmbed();
-      return;
-    }
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
-    const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        // Defer to an idle moment so injecting Cal's embed script never
-        // lands in the middle of an active scroll/fling on mobile.
-        idle(loadCalEmbed, { timeout: 2000 });
-        io.disconnect();
-      }
-    }, { rootMargin: '600px 0px' });
-    io.observe(section);
-  })();
-</script>
+  </footer>
+  <script defer src="/studio.js"></script><script src="/script.js?v=catalog-2" defer></script>
 </body>
 </html>

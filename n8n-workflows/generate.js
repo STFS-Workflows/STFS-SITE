@@ -165,7 +165,7 @@ wf({
   fileName: '05-sprzedaz-umawianie-spotkan.json',
   name: 'Umawianie spotkań i konsultacji',
   category: 'sprzedaz',
-  note: '## 05 – Umawianie konsultacji\n\nRezerwacja → wydarzenie w kalendarzu → potwierdzenie e-mailem → Slack dla zespołu.\n\nWejście: `name`, `email`, `start` (ISO, np. 2026-10-01T14:00:00+02:00), opcjonalnie `topic`.\n\nUwaga: jeśli używasz Cal.com, ono samo tworzy wydarzenia – wtedy podłącz jego webhook *BOOKING_CREATED* i usuń krok kalendarza.',
+  note: '## 05 – Umawianie konsultacji\n\nRezerwacja → wydarzenie w kalendarzu → potwierdzenie e-mailem → Slack dla zespołu.\n\nWejście: `name`, `email`, `start` (ISO, np. 2026-10-01T14:00:00+02:00), opcjonalnie `topic`.',
   trigger: webhook('Rezerwacja konsultacji (Webhook)', 'rezerwacja-konsultacji'),
   required: ['name', 'email', 'start'],
   config: { kalendarzUrl: 'https://YOUR-CALENDAR.example.com/api/events', czasTrwaniaMin: 30 },

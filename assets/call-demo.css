@@ -1,0 +1,254 @@
+#call-demo {
+  --signal: #ffae87;
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse at 22% 42%, #25434366, transparent 55%), #0e1116;
+  overflow: hidden;
+}
+#call-demo[data-auto="true"],
+#call-demo[data-frame="ring"] {
+  --signal: var(--accent);
+}
+.call-stage {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: 0 3% 12px;
+}
+.call-device {
+  width: 218px;
+  height: 316px;
+  justify-self: center;
+  padding: 11px 14px;
+  border: 5px solid #060809;
+  border-radius: 32px;
+  background: linear-gradient(145deg, #283541, #101720 70%);
+  box-shadow:
+    0 0 0 2px #55636c,
+    0 16px 30px #0006;
+  position: relative;
+}
+.call-device:before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 35%;
+  width: 30%;
+  height: 13px;
+  border-radius: 30px;
+  background: #060809;
+}
+.call-bar,
+.call-buttons,
+.call-buttons div,
+.call-handsets {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.call-bar {
+  font: 600 11px var(--font-body);
+}
+.call-screen {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.call-screen small,
+.call-screen span {
+  font-size: 13px;
+  color: #cad3dd;
+}
+.call-avatar {
+  display: grid;
+  place-items: center;
+  margin: 10px 0;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffd4ac, #ef967f);
+  color: #542925;
+  font: 700 29px var(--font-display);
+}
+.call-screen strong {
+  font: 700 19px var(--font-display);
+}
+.call-extra {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--signal);
+  background: #ffffff09;
+  padding: 9px;
+  border-radius: 10px;
+}
+.call-handsets,
+.call-extra:empty {
+  display: none;
+}
+[data-frame="ring"] .call-handsets {
+  display: flex;
+  width: 80%;
+}
+.call-handsets i {
+  background: #ff7166;
+  border-radius: 50%;
+  width: 42px;
+  line-height: 42px;
+  font: normal 23px/42px sans-serif;
+  color: #131619;
+}
+.call-handsets i + i {
+  background: #35e0a1;
+}
+.call-phase {
+  font: 600 14px var(--font-body);
+  color: var(--signal);
+}
+#call-demo h2 {
+  font: 700 clamp(24px, 3vw, 38px)/1.14 var(--font-display);
+  letter-spacing: -0.03em;
+  margin: 14px 0;
+}
+#call-demo p {
+  margin: 0;
+  max-width: 44ch;
+  color: #c0cad5;
+  line-height: 1.6;
+}
+.call-track {
+  display: flex;
+  gap: 5px;
+  margin: 20px 0;
+}
+.call-track i {
+  height: 4px;
+  flex: 1;
+  background: #353f47;
+  border-radius: 6px;
+}
+.call-track .seen {
+  background: var(--signal);
+}
+.call-buttons div {
+  gap: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.call-buttons button {
+  cursor: pointer;
+  min-height: 44px;
+}
+.call-buttons div button {
+  padding: 0;
+  width: 44px;
+  font-size: 20px;
+}
+.call-buttons button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-frame="ring"] .call-avatar,
+  [data-frame="remind"] .call-avatar {
+    animation: callpulse 1.15s ease-out 3;
+  }
+  @keyframes callpulse {
+    from {
+      box-shadow: 0 0 0 0 #35e0c185;
+    }
+    to {
+      box-shadow: 0 0 0 15px transparent;
+    }
+  }
+}
+@media (max-width: 720px) {
+  .call-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0;
+  }
+  .call-device {
+    zoom: 0.8;
+  }
+  .call-script {
+    width: 100%;
+    min-height: 220px;
+  }
+  .call-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .call-buttons .button {
+    width: auto;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .call-buttons div {
+    gap: 7px;
+  }
+}
+#call-demo[data-story] .call-avatar {
+  border-radius: 18px;
+  height: 53px;
+  width: 53px;
+  background: #1a4550;
+  color: #9ceaff;
+  font-family: system-ui;
+}
+#call-demo[data-story="sheet"] .call-avatar {
+  background: #143f34;
+  color: #75efb2;
+}
+#call-demo[data-story="review"] .call-avatar {
+  background: #45341f;
+  color: #ffd483;
+}
+#call-demo[data-story] .call-screen {
+  margin-top: 16px;
+  gap: 4px;
+}
+#call-demo[data-story] .call-screen strong {
+  font-size: 17px;
+}
+#call-demo[data-story] .call-extra {
+  margin-top: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #call-demo[data-frame="intro"] .call-avatar {
+    animation: callpulse 1.15s ease-out 3;
+  }
+}
+.call-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 470px;
+  margin: 0 auto 24px;
+  padding: 4px;
+  background: #080b10;
+  border: 1px solid #354047;
+  border-radius: 16px;
+}
+.call-modes button {
+  min-height: 44px;
+  padding: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  color: #c0cad5;
+  cursor: pointer;
+  font: 600 14px/1.35 var(--font-body);
+}
+.call-modes button[aria-pressed="true"] {
+  color: var(--signal);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.call-modes button:focus-visible { outline: 2px solid white; }
+.call-track i:nth-child(3) { margin-right: 8px; }

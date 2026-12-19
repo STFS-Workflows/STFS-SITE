@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <title>Przykłady automatyzacji dla firm | STFS</title>
+  <meta name="description" content="Wybierz problem firmy, porównaj 9 historii przed i po automatyzacji i oszacuj wartość nieodebranych połączeń.">
+  <link rel="canonical" href="https://stfs.pl/automatyzacje/">
+  <meta property="og:title" content="Katalog automatyzacji dla firm | STFS">
+  <meta property="og:description" content="Porównaj proces przed i po automatyzacji. Każdy przykład pokazuje rolę systemu, zespołu i wymagania wdrożenia.">
+  <meta property="og:url" content="https://stfs.pl/automatyzacje/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=20261214-2">
+  <link rel="stylesheet" href="/assets/catalog.css">
+  <script defer src="/assets/catalog.js"></script>
+</head>
+<body class="offer-page">
+  <div class="offer-sky" aria-hidden="true"><canvas id="network"></canvas></div>
+  <a class="skip-link" href="#main">Pomiń nawigację</a>
+  <header class="site-header"><div class="container site-header-inner">
+    <a class="brand" href="/" aria-label="STFS — strona główna"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">STFS</span></a>
+    <nav class="desktop-nav" aria-label="Nawigacja główna"><a href="/automatyzacje/" aria-current="page">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary button--small" href="/#kontakt">Opisz swój projekt</a></nav>
+    <details class="mobile-menu" data-mobile-menu><summary aria-label="Otwórz menu" aria-controls="siteNavigation">Menu</summary><nav class="mobile-menu-links" id="siteNavigation" aria-label="Nawigacja główna"><a href="/automatyzacje/" aria-current="page">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a class="button button--primary" href="/#kontakt">Opisz swój projekt</a></nav></details>
+  </div></header>
+
+  <main class="container page-main" id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">Automatyzacje</span></nav>
+    <p class="eyebrow">Przykłady procesów</p>
+    <h1 class="page-title">Co możemy zautomatyzować w Twojej firmie?</h1>
+    <p class="page-lead">Wybierz sytuację, która przypomina pracę Twojego zespołu. Zobacz, co może przejąć system, gdzie potrzebna jest decyzja człowieka i od czego zależy wdrożenie.</p>
+    <nav class="catalog-shortcuts" aria-label="Na tej stronie"><a class="card-link" href="#katalog">9 krótkich historii ↓</a><a class="card-link" href="#kalkulator">Kalkulator strat ↓</a></nav>
+
+    <section class="section section--compact" aria-labelledby="bistro-title">
+      <div class="card">
+        <p class="eyebrow">Interaktywne demo · Gastronomia</p>
+        <h2 id="bistro-title">Lunch w Chrup &amp; Spółka</h2>
+        <div>
+          <p>Ola ma pół godziny na lunch, a w bistro nikt nie odbiera. Zdecyduj, co zrobi. Porównaj obsługę w pełnej sali z zamówieniem przez telefon albo sprawdź, jak działa kupon na kolejną wizytę.</p>
+          <button type="button" class="button button--primary" id="bistro-start" aria-controls="bistro-player" hidden>Uruchom demo →</button>
+        </div>
+        <div id="bistro-player" hidden></div>
+        <template id="bistro-template">
+        <p id="premise" aria-live="polite"></p>
+      <section class="demo" aria-label="Symulacja obsługi gościa">
+        <div class="toolbar">
+          <fieldset>
+            <legend>Wybierz historię Oli</legend>
+            <button data-story="menu">30 minut na lunch</button
+            ><button data-story="lunch">Kawa za powrót</button>
+          </fieldset>
+          <fieldset>
+            <legend>Wariant obsługi</legend>
+            <button data-mode="manual">Bez automatyzacji</button
+            ><button data-mode="auto">Z automatyzacją</button>
+          </fieldset>
+        </div>
+        <div class="stage">
+          <div class="scene-meta">
+            <span id="place"></span><span id="time"></span>
+          </div>
+          <div class="restaurant" aria-hidden="true">
+            <div class="shop">
+              <div class="sign">CHRUP &amp; SPÓŁKA</div>
+              <div class="awning"></div>
+              <div class="window"><i></i><i></i></div>
+              <div class="door"></div>
+              <div class="planter"></div>
+            </div>
+            <div class="pendants"><i></i><i></i><i></i></div>
+            <div class="counter"><i></i><i></i><i></i></div>
+            <div class="guests"><i></i><i></i><i></i><i></i></div>
+            <div class="table table-left"></div>
+            <div class="table table-right">
+              <div class="coffee"><span class="cup"></span><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="phone" id="phone" hidden>
+            <div class="phone-top">
+              <span id="phone-title"></span>
+            </div>
+            <div id="scanner" hidden>
+              <img loading="lazy" decoding="async" src="/assets/bistro/kupon.png" alt="Kod QR z paragonu" width="104" height="104">
+            </div>
+            <div id="phone-content" class="phone-content"></div>
+          </div>
+          <div class="actor" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><b class="hair"></b><b class="bag"></b
+            ><b class="arm"><b class="mobile"></b></b>
+          </div>
+          <div class="actor waiter" hidden aria-hidden="true">
+            <i></i><i></i><i></i><i></i><b class="arm"></b>
+          </div>
+          <div id="speech" hidden role="status"></div>
+          <div class="film-controls">
+            <button id="replay">↻ Powtórz ujęcie</button
+            ><button id="skip">Pomiń ›</button>
+          </div>
+          <div class="story" aria-live="polite">
+            <h2 id="line"></h2>
+            <p id="caption"></p>
+          </div>
+        </div>
+        <div class="controls">
+          <div id="actions" class="actions"></div>
+          <button id="restart" class="restart">↶ Od początku</button>
+        </div>
+        <aside class="mechanism">
+          <h3 id="mechanism-title"></h3>
+          <p id="mechanism-text"></p>
+        </aside>
+      </section>
+      <footer>Symulacja · Ceny, czas i wyniki są przykładowe.</footer>
+
+        </template>
+      </div>
+    </section>
+    <script type="module" src="/assets/bistro/launch.js"></script>
+
+    <section id="katalog" class="section section--compact" aria-labelledby="catalog-list-title">
+      <p class="eyebrow">Katalog automatyzacji</p>
+      <h2 id="catalog-list-title">Co utrudnia Ci pracę?</h2>
+      <div class="catalog-filters" role="group" aria-label="Filtruj według problemu" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+        <button type="button" data-filter="klienci" aria-pressed="false">Tracę klientów</button>
+        <button type="button" data-filter="czas" aria-pressed="false">Brakuje mi czasu</button>
+        <button type="button" data-filter="platnosci" aria-pressed="false">Płatności się opóźniają</button>
+        <button type="button" data-filter="terminy" aria-pressed="false">Mam puste terminy</button>
+        <button type="button" data-filter="obsluga" aria-pressed="false">Chcę poprawić obsługę</button>
+        <button type="button" data-filter="kontrola" aria-pressed="false">Brakuje mi kontroli nad firmą</button>
+      </div>
+      <p class="catalog-count" role="status"></p>
+      <div class="card-grid catalog-grid">
+        <article data-groups="klienci obsluga" class="card"><p class="eyebrow">Telefon</p><h3>Nieodebrany telefon</h3><p>Marta chce przyjść w piątek. Porównaj, co dzieje się z ostatnim wolnym terminem, gdy salon oddzwania po 48 minutach albo po 6.</p><a class="card-link" href="/automatyzacje/nieodebrany-telefon/" aria-label="Zobacz krótkie demo – Nieodebrany telefon">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article class="card" data-groups="klienci kontrola"><p class="eyebrow">Sprzedaż</p><h3>Kontakt po wycenie</h3><p>Michał wysłał kosztorys klimatyzacji. Klient milczy. Zobacz, jak jedno pytanie może przywrócić rozmowę.</p><a class="card-link" href="/automatyzacje/kontakt-po-wycenie/" aria-label="Zobacz krótkie demo – Kontakt po wycenie">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article class="card" data-groups="terminy obsluga"><p class="eyebrow">Rezerwacje</p><h3>Zapełnianie wolnych terminów</h3><p>Klientka odwołuje wizytę wartą 250 zł. Do jej rozpoczęcia zostały cztery godziny. Kasia od tygodnia czeka na miejsce.</p><a class="card-link" href="/automatyzacje/wolne-terminy/" aria-label="Zobacz krótkie demo – Zapełnianie wolnych terminów">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article class="card" data-groups="platnosci kontrola"><p class="eyebrow">Finanse</p><h3>Kontrola płatności</h3><p>Trzy faktury po terminie, jeden przelew bez numeru faktury. Sprawdź, komu warto przypomnieć o płatności.</p><a class="card-link" href="/automatyzacje/kontrola-platnosci/" aria-label="Zobacz krótkie demo – Kontrola płatności">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article class="card" data-groups="klienci czas obsluga"><p class="eyebrow">Wyceny</p><h3>Automatyczny kosztorys</h3><p>Jest 21:37. Ola pyta o sprzątanie mieszkania i mycie sześciu okien. Czy pozna cenę jeszcze dziś?</p><a class="card-link" href="/automatyzacje/kosztorys-uslug/" aria-label="Zobacz krótkie demo – Automatyczny kosztorys">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article class="card" data-groups="czas kontrola"><p class="eyebrow">Księgowość</p><h3>Zbieranie dokumentów</h3><p>Biuro obsługuje 60 firm. Zobacz, jak księgowa może poprosić klienta tylko o brakujący wyciąg i czytelny skan faktury.</p><a class="card-link" href="/automatyzacje/brakujace-dokumenty/" aria-label="Zobacz krótkie demo – Zbieranie dokumentów">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article data-groups="klienci czas" class="card"><p class="eyebrow">Gmail</p><h3>Od zapytania do wyceny</h3><p>Magda szuka cateringu dla 40 osób. W mailu pomija datę. Czy Piotr zdąży dopytać o termin przed południem?</p><a class="card-link" href="/automatyzacje/zapytania-z-gmaila/" aria-label="Zobacz krótkie demo – Od zapytania do wyceny">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article data-groups="obsluga" class="card"><p class="eyebrow">Opinie klientów</p><h3>Odpowiedzi na opinie</h3><p>„Pyszny obiad, ale czekaliśmy 45 minut”. Zobacz, jak kierowniczka sprawdza, co się stało, zanim odpowie gościowi.</p><a class="card-link" href="/automatyzacje/opinie-klientow/" aria-label="Zobacz krótkie demo – Odpowiedzi na opinie">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+        <article data-groups="kontrola czas" class="card"><p class="eyebrow">Arkusze</p><h3>Porządek w Arkuszach Google</h3><p>Jedna sprzedaż za 360 zł trafia do pliku dwa razy. Sprawdź, skąd bierze się różnica w raporcie i kto zatwierdza wynik.</p><a class="card-link" href="/automatyzacje/arkusze-google/" aria-label="Zobacz krótkie demo – Porządek w Arkuszach Google">Zobacz krótkie demo <span aria-hidden="true">→</span></a></article>
+      </div>
+    </section>
+    <section id="kalkulator" class="card loss-panel" aria-labelledby="loss-title" hidden>
+      <div>
+        <p class="eyebrow">Kalkulator strat · Telefon</p>
+        <h2 id="loss-title">Ile mogą kosztować nieodebrane telefony?</h2>
+        <p>Policz tylko nowych klientów, z którymi nie udało się później porozmawiać. Kilka telefonów od tej samej osoby to jedno zapytanie.</p>
+        <div class="loss-fields">
+          <label>Utracone zapytania tygodniowo<input id="missed" type="number" required min="0" max="100000" value="15"></label>
+          <label>Ile rozmów kończy się sprzedażą (%)<input id="rate" type="number" required min="0" max="100" step="0.1" value="30"></label>
+          <label>Średnia wartość sprzedaży (zł)<input id="price" type="number" required min="0" max="10000000" step="0.01" value="350"></label>
+        </div>
+      </div>
+      <div class="loss-result">
+        <p class="eyebrow">Potencjalny przychód miesięcznie</p>
+        <output for="missed rate price" aria-live="polite"></output>
+        <p class="loss-formula"></p>
+        <p>To szacunkowa wartość utraconych szans sprzedaży. Faktycznie odzyskany przychód zależy m.in. od tego, do ilu osób uda się oddzwonić na czas.</p>
+        <a class="button button--primary" href="/?temat=Automatyzacja%20AI&amp;scenariusz=nieodebrany-telefon#kontakt">Porozmawiajmy o oddzwanianiu →</a>
+        <a class="card-link" href="/automatyzacje/nieodebrany-telefon/">Zobacz historię Marty →</a>
+      </div>
+    </section>
+    <section class="section section--compact" aria-labelledby="catalog-note-title">
+      <div class="card"><p class="eyebrow">Jak czytać przykłady</p><h2 id="catalog-note-title">Jak dopasujemy automatyzację do Twojej firmy?</h2><p>W przykładach używamy fikcyjnych danych. Przed wdrożeniem sprawdzimy, z jakich narzędzi korzystasz, które czynności się powtarzają i kiedy potrzebna jest decyzja pracownika. Razem wybierzemy też sposób pomiaru efektów.</p></div>
+    </section>
+
+    <section class="scenario-cta" aria-label="Kontakt w sprawie automatyzacji"><p>Która czynność zajmuje Twojemu zespołowi najwięcej czasu? Opisz ją w kilku zdaniach.</p><a class="button button--primary" href="/?temat=Automatyzacja%20AI#kontakt">Opisz swój projekt</a></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/automatyzacje/">Automatyzacje</a><a href="/strony-internetowe.html">Strony internetowe</a><a href="/#realizacje">Realizacje</a><a href="/#kontakt">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/regulamin">Regulamin</a></nav><p class="footer-meta">© 2026 STFS AI Studio Sp. z o.o. · Katowice</p></div></footer>
+  <script defer src="/studio.js"></script>
+  <script src="/script.js?v=20261214-1" defer></script>
+</body>
+</html>

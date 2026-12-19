@@ -47,8 +47,30 @@
     return article;
   }
 
+  const controls = section.querySelector('[data-reviews-controls]');
+  const previous = controls.querySelector('[data-review-slide="-1"]');
+  const next = controls.querySelector('[data-review-slide="1"]');
+  function updateButtons() {
+    const end = grid.scrollWidth - grid.clientWidth;
+    controls.hidden = end <= 2;
+    previous.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= end - 2;
+  }
+  controls.addEventListener('click', event => {
+    const direction = Number(event.target.closest('button')?.dataset.reviewSlide);
+    const first = grid.firstElementChild;
+    if (!direction || !first) return;
+    const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap);
+    grid.scrollBy({ left: step * direction, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  grid.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  let rendered = '';
+  let inFlight = false;
   async function loadReviews() {
-    status.textContent = 'Wczytujemy opinie…';
+    if (inFlight) return;
+    inFlight = true;
+    if (!grid.children.length) status.textContent = 'Wczytujemy opinie…';
     try {
       const response = await fetch('/api/reviews', { signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(10000) : undefined });
       if (!response.ok) throw new Error('Reviews request failed');
@@ -64,21 +86,29 @@
         status.textContent = 'Opinie klientów pojawią się tutaj wkrótce.';
         return;
       }
-      const reviews = Array.isArray(data.reviews) ? data.reviews.filter(review => review && typeof review === 'object' && !Array.isArray(review)) : [];
+      const reviews = Array.isArray(data.reviews) ? data.reviews.filter(review => review && typeof review === 'object' && !Array.isArray(review) && [4, 5].includes(review.rating)) : [];
       if (data.status === 'stale') {
         status.textContent = reviews.length ? 'Wyświetlamy wcześniej pobrane opinie. Aktualizacja jest chwilowo niedostępna.' : 'Opinie są chwilowo niedostępne. Spróbuj ponownie później.';
       } else if (data.status !== 'ok' || !Array.isArray(data.reviews)) {
         status.textContent = 'Nie udało się pobrać opinii. Spróbuj ponownie później.';
         return;
       } else {
-        status.textContent = reviews.length ? '' : 'Brak opinii do wyświetlenia.';
+        status.textContent = reviews.length ? '' : 'Brak opinii z oceną 4–5 do wyświetlenia.';
       }
-      grid.replaceChildren(...reviews.slice(0, 3).map(review => card(review, profileUrl)));
+      const snapshot = JSON.stringify([reviews, profileUrl]);
+      if (snapshot !== rendered) {
+        grid.replaceChildren(...reviews.map(review => card(review, profileUrl)));
+        rendered = snapshot;
+      }
+      updateButtons();
     } catch {
       status.textContent = 'Nie udało się pobrać opinii. Spróbuj ponownie później.';
     } finally {
+      inFlight = false;
       grid.setAttribute('aria-busy', 'false');
     }
   }
   loadReviews();
+  setInterval(() => { if (!document.hidden) loadReviews(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadReviews(); });
 })();

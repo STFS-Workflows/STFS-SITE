@@ -42,12 +42,23 @@ const MIME = {
   '.webm': 'video/webm', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
 };
 const SITE_FILES = new Set([
-  'index.html', 'projekty.html', 'projekt.html', 'portfolio.js', 'portfolio.css',
-  'script.js', 'styles.css', 'page-transition.js', 'page-transition.css', 'showcase-bridge.js', 'walkthrough.css', 'coverflow.css', 'project-brand.css', 'landing-reviews.css', 'landing-reviews.js', 'process-journey.css', 'process-journey.js', 'workflow-demo.css', 'workflow-demo.js', 'logo_stfs.jpg', 'favicon.svg', 'favicon.ico', 'robots.txt', 'sitemap.xml',
+  'index.html', 'projekt.html', 'portfolio.js', 'portfolio.css',
+  'strony-internetowe.html', 'automatyzacje-ai.html', '404.html',
+  'automatyzacje/index.html',
+  'automatyzacje/nieodebrany-telefon/index.html',
+  'automatyzacje/zapytania-z-gmaila/index.html',
+  'automatyzacje/opinie-klientow/index.html',
+  'automatyzacje/arkusze-google/index.html',
+  'automatyzacje/kontakt-po-wycenie/index.html',
+  'automatyzacje/wolne-terminy/index.html',
+  'automatyzacje/kontrola-platnosci/index.html',
+  'automatyzacje/kosztorys-uslug/index.html',
+  'automatyzacje/brakujace-dokumenty/index.html',
+  'script.js', 'site.css', 'studio.css', 'studio.js', 'portfolio-gallery.css', 'styles.css', 'page-transition.js', 'page-transition.css', 'showcase-bridge.js', 'walkthrough.css', 'coverflow.css', 'project-brand.css', 'landing-reviews.css', 'landing-reviews.js', 'process-journey.css', 'process-journey.js', 'workflow-demo.css', 'workflow-demo.js', 'logo_stfs.jpg', 'favicon.svg', 'favicon.ico', 'robots.txt', 'sitemap.xml',
   'polityka-prywatnosci.html', 'regulamin.html',
 ]);
 const SHOWCASE_FILES = new Set([
-  'index.html', 'gonsior.css', 'gonsior.js', 'premium.css', 'premium.js',
+  'index.html', 'jan-borsa.css', 'fitbond.css', 'gonsior.css', 'gonsior.js', 'premium.css', 'premium.js',
   'script.js', 'styles.css', 'refinement.css', 'venue-integrations.js',
   'polityka-prywatnosci.html', 'regulamin.html', 'robots.txt', 'sitemap.xml',
 ]);
@@ -68,6 +79,8 @@ function safeSegments(rawPath) {
 }
 
 function allowed(parts, showcase) {
+  const filePath = parts.join('/');
+  if (!showcase && SITE_FILES.has(filePath)) return true;
   if (parts.length === 1) return (showcase ? SHOWCASE_FILES : SITE_FILES).has(parts[0]);
   if (!PUBLIC_FOLDERS.has(parts[0])) return false;
   return ASSET_EXTENSIONS.has(path.extname(parts.at(-1)).toLowerCase())
@@ -197,6 +210,34 @@ export async function scrapeReviews({ profileUrl, limit = 20, timeoutMs = 45000,
   }
 }
 
+// Places credentials stay on the server and are never sent to the browser.
+function placesReviewsSource(apiKey, placeId) {
+  return async ({ timeoutMs, limit }) => {
+    const url = new URL('https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId));
+    url.searchParams.set('languageCode', 'pl');
+    const response = await fetch(url, {
+      headers: {
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': 'reviews,rating,userRatingCount',
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!response.ok) throw new Error('upstream_error');
+    const place = await response.json();
+    return {
+      rating: place.rating ?? null,
+      count: place.userRatingCount ?? 0,
+      reviews: (place.reviews ?? []).slice(0, limit).map(review => ({
+        author: review.authorAttribution?.displayName,
+        rating: review.rating,
+        text: review.text?.text ?? review.originalText?.text ?? '',
+        date: review.relativePublishTimeDescription,
+        url: review.googleMapsUri,
+      })),
+    };
+  };
+}
+
 export function createReviewsService({ profileUrl = '', demo = false, refreshMs = 3600000, timeoutMs = 45000, limit = 20, channel, scrape = scrapeReviews } = {}) {
   const configuredUrl = mapsUrl(profileUrl);
   let cache = { status: profileUrl ? 'stale' : 'unconfigured', profileUrl: configuredUrl,
@@ -223,7 +264,7 @@ export function createReviewsService({ profileUrl = '', demo = false, refreshMs 
     return inFlight;
   };
   return {
-    snapshot: () => ({ ...structuredClone(cache), demo }), refresh,
+    snapshot: () => ({ ...structuredClone(cache), reviews: structuredClone(cache.reviews.filter(review => [4, 5].includes(review.rating))), demo }), refresh,
     start() {
       if (stopped || timer || !configuredUrl) return;
       void refresh();
@@ -236,6 +277,8 @@ export function createReviewsService({ profileUrl = '', demo = false, refreshMs 
 
 export function createServer({ root = ROOT, templatesRoot = process.env.STFS_TEMPLATES_ROOT || 'E:/Projects/Projects/STFS-Templates', reviews = createReviewsService() } = {}) {
   const mounts = {
+    'jan-borsa': path.join(templatesRoot, 'clients', 'Jan-Borsa'),
+    fitbond: path.join(templatesRoot, 'clients', 'FITBOND'),
     gonsior: path.join(templatesRoot, 'clients', 'Dom-Przyjec-Gonsior'),
     premium: path.join(templatesRoot, 'clients', 'Dom-Przyjec-Premium-Radlin'),
   };
@@ -244,14 +287,24 @@ export function createServer({ root = ROOT, templatesRoot = process.env.STFS_TEM
     res.setHeader('Referrer-Policy', 'no-referrer');
     // Bind is loopback-only; reject DNS-rebinding Host headers too.
     if (!/^(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(req.headers.host || '')) return send(res, 403, 'Forbidden', req.method);
+
     if (!['GET', 'HEAD'].includes(req.method)) return send(res, 405, 'Method not allowed', req.method, { Allow: 'GET, HEAD' });
     try {
       const rawPath = (req.url || '/').split('?')[0];
       const parts = safeSegments(rawPath);
       if (!parts) return send(res, 403, 'Forbidden', req.method);
       const pathname = `/${parts.join('/')}`;
+      if (pathname === '/projekty' || pathname === '/projekty.html') {
+        return send(res, 308, '', req.method, { Location: '/#realizacje' });
+      }
       if (pathname === '/opinie' || pathname === '/opinie.html') {
-        return send(res, 308, '', req.method, { Location: '/#opinie' });
+        return send(res, 308, '', req.method, { Location: '/' });
+      }
+      if (pathname === '/strony-internetowe') {
+        return send(res, 308, '', req.method, { Location: '/strony-internetowe.html' });
+      }
+      if (pathname === '/automatyzacje-ai' || pathname === '/automatyzacje-ai.html') {
+        return send(res, 308, '', req.method, { Location: '/automatyzacje/' });
       }
       if (pathname === '/api/reviews') {
         return send(res, 200, JSON.stringify(reviews.snapshot()), req.method, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -259,6 +312,23 @@ export function createServer({ root = ROOT, templatesRoot = process.env.STFS_TEM
       let base = root;
       let files = parts;
       let showcase = false;
+      const automationRoutes = new Map([
+        ['/automatyzacje/', 'automatyzacje/index.html'],
+        ['/automatyzacje/nieodebrany-telefon/', 'automatyzacje/nieodebrany-telefon/index.html'],
+        ['/automatyzacje/zapytania-z-gmaila/', 'automatyzacje/zapytania-z-gmaila/index.html'],
+        ['/automatyzacje/opinie-klientow/', 'automatyzacje/opinie-klientow/index.html'],
+        ['/automatyzacje/arkusze-google/', 'automatyzacje/arkusze-google/index.html'],
+        ['/automatyzacje/kontakt-po-wycenie/', 'automatyzacje/kontakt-po-wycenie/index.html'],
+        ['/automatyzacje/wolne-terminy/', 'automatyzacje/wolne-terminy/index.html'],
+        ['/automatyzacje/kontrola-platnosci/', 'automatyzacje/kontrola-platnosci/index.html'],
+        ['/automatyzacje/kosztorys-uslug/', 'automatyzacje/kosztorys-uslug/index.html'],
+        ['/automatyzacje/brakujace-dokumenty/', 'automatyzacje/brakujace-dokumenty/index.html'],
+      ]);
+      const automationFile = automationRoutes.get(rawPath.endsWith('/') ? rawPath : `${rawPath}/`);
+      if (automationFile) {
+        if (!rawPath.endsWith('/')) return send(res, 308, '', req.method, { Location: `${rawPath}/${(req.url || '').includes('?') ? `?${req.url.split('?').slice(1).join('?')}` : ''}` });
+        files = automationFile.split('/');
+      }
       if (parts[0] === 'showcases') {
         if (!Object.hasOwn(mounts, parts[1])) return send(res, 404, 'Not found', req.method);
         base = mounts[parts[1]];
@@ -271,10 +341,23 @@ export function createServer({ root = ROOT, templatesRoot = process.env.STFS_TEM
         files = parts.slice(2);
       } else if (parts.length === 1 && ['projekty', 'projekt', 'polityka-prywatnosci', 'regulamin'].includes(parts[0])) {
         if (rawPath.endsWith('/')) return send(res, 308, '', req.method, { Location: pathname + ((req.url || '').includes('?') ? `?${req.url.split('?').slice(1).join('?')}` : '') });
+        if (parts[0] === 'projekt') {
+          const slug = new URL(req.url || '/', 'http://localhost').searchParams.get('slug');
+          if (!['jan-borsa', 'fitbond'].includes(slug)) {
+            const page = await readFile(path.join(root, '404.html'), 'utf8');
+            return send(res, 404, page, req.method, { 'Content-Type': MIME['.html'] });
+          }
+        }
         files = [`${parts[0]}.html`];
       }
       if (!files.length) files = ['index.html'];
-      if (!allowed(files, showcase)) return send(res, 404, 'Not found', req.method);
+      if (!allowed(files, showcase)) {
+        if (!showcase && !path.extname(pathname)) {
+          const page = await readFile(path.join(root, '404.html'), 'utf8');
+          return send(res, 404, page, req.method, { 'Content-Type': MIME['.html'] });
+        }
+        return send(res, 404, 'Not found', req.method);
+      }
       const realRoot = await realpath(base);
       const target = await realpath(path.join(base, ...files));
       if (!contained(realRoot, target)) return send(res, 403, 'Forbidden', req.method);
@@ -298,6 +381,9 @@ export function createServer({ root = ROOT, templatesRoot = process.env.STFS_TEM
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const reviews = createReviewsService({
     profileUrl: process.env.GOOGLE_MAPS_URL || '',
+    scrape: process.env.GOOGLE_PLACES_API_KEY && process.env.GOOGLE_PLACE_ID
+      ? placesReviewsSource(process.env.GOOGLE_PLACES_API_KEY, process.env.GOOGLE_PLACE_ID)
+      : scrapeReviews,
     demo: process.env.REVIEWS_DEMO === 'true',
     refreshMs: integer(process.env.REVIEWS_REFRESH_MS, 3600000, 1000, 2147483647),
     timeoutMs: integer(process.env.REVIEWS_TIMEOUT_MS, 45000, 1000, 120000),

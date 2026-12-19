@@ -30,3 +30,49 @@ h1{font-weight:700;letter-spacing:-.045em;line-height:1.08}
 .scroll-cue-arrow{border-color:rgba(53,224,193,.35);background:rgba(53,224,193,.1)}
 .closing h2,.walkthrough-lead h2{font-weight:700}
 @media(max-width:800px){main,footer,.top{width:calc(100% - 32px)}.top{min-height:64px}.top .brand .brand-word{font-size:19px}.top nav{gap:12px}.top nav a{font-size:12px}.case-facts>div{padding:14px}.project-annotation h3{font-size:18px}}
+
+@media (max-width: 800px) {
+  .top { gap: 8px 20px; flex-wrap: wrap; padding-block: 10px; }
+  .top nav { gap: 0 14px; flex-wrap: wrap; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .top nav .contact { display: inline-flex; min-height: 44px; padding: 4px 10px; }
+  .case-intro h1 { font-size: clamp(32px, 8vw, 48px); text-wrap: balance; }
+  .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-facts dd { overflow-wrap: anywhere; }
+}
+
+:root[data-project-theme="fitbond"] {
+  --mint: #c4ff35;
+  --panel: #141716;
+  --bg: #090a0b;
+  --line: rgb(255 255 255 / 9%);
+}
+
+:root[data-project-theme="fitbond"] .top .brand .brand-mark {
+  border-color: rgb(196 255 53 / 45%);
+  box-shadow: 0 0 12px rgb(196 255 53 / 35%);
+}
+
+:root[data-project-theme="fitbond"] .eyebrow {
+  border-color: rgb(196 255 53 / 25%);
+  background: rgb(196 255 53 / 9%);
+}
+
+:root[data-project-theme="fitbond"] .top nav .contact,
+:root[data-project-theme="fitbond"] .pill {
+  box-shadow: 0 8px 25px rgb(196 255 53 / 15%), inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+:root[data-project-theme="fitbond"] .top nav .contact:hover,
+:root[data-project-theme="fitbond"] .pill:hover {
+  box-shadow: 0 10px 30px rgb(196 255 53 / 25%), inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+:root[data-project-theme="fitbond"] .annotation-body {
+  border-color: rgb(196 255 53 / 25%);
+  box-shadow: 0 18px 45px #0009, 0 0 30px rgb(196 255 53 / 6%);
+}
+
+:root[data-project-theme="fitbond"] .annotation-body::after {
+  border-color: rgb(196 255 53 / 25%);
+}

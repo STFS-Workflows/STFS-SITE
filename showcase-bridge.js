@@ -2,7 +2,7 @@
 (() => {
   if (window.parent === window) return;
   const style = document.createElement('style');
-  style.textContent = 'html{overflow:hidden!important;scroll-behavior:auto!important}body{min-height:0!important}.hero{height:900px!important;min-height:900px!important}.garden-banner{height:720px!important}.rating-card{bottom:54px!important}.reveal{opacity:1!important;transform:none!important;transition:none!important}.stfs-stage{transition:opacity .75s cubic-bezier(.22,1,.36,1)!important}@media(prefers-reduced-motion:reduce){.stfs-stage{transition:none!important}}';
+  style.textContent = 'html{overflow:hidden!important;scroll-behavior:auto!important}body{min-height:0!important}@media(min-width:761px){.hero{height:900px!important;min-height:900px!important}}.garden-banner{height:720px!important}.rating-card{bottom:54px!important}.reveal{opacity:1!important;transform:none!important;transition:none!important}.stfs-stage{transition:opacity .75s cubic-bezier(.22,1,.36,1)!important}@media(prefers-reduced-motion:reduce){.stfs-stage{transition:none!important}}';
   document.head.append(style);
   let queued = false, stages = [];
   const readiness = new Map(), prepared = new WeakSet(), revealed = new WeakSet();
@@ -42,22 +42,9 @@
       }
     }
   });
-  const normalizeNumbers = () => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(node.parentElement?.tagName)) continue;
-      let clean = node.nodeValue;
-      if (/^[\d\s/]+$/.test(clean)) clean = clean.replace(/\b0([1-9])\b/g, '$1');
-      if (/^[\s—–]+$/.test(clean) && /[—–]/.test(clean)) clean = clean.replace(/[—–]/g, 'brak danych');
-      else clean = clean.replace(/\s+[—–]\s+/g, ', ').replace(/\be-mail\b/gi, match => match[0] === 'E' ? 'EMAIL' : 'email');
-      if (clean !== node.nodeValue) node.nodeValue = clean;
-    }
-  };
   new ResizeObserver(schedule).observe(document.body);
-  new MutationObserver(normalizeNumbers).observe(document.body, { childList: true, subtree: true, characterData: true });
   document.querySelectorAll('img').forEach(img => { img.loading = 'eager'; img.addEventListener('load', schedule); });
   document.fonts?.ready.then(schedule);
   window.addEventListener('load', schedule);
-  normalizeNumbers();schedule();
+  schedule();
 })();
